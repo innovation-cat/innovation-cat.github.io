@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="616" viewBox="0 0 1000 616"
+     role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">A fixed initial offset and a growing optimal displacement</title>
+  <desc id="desc">S and O are the actual and optimal starting allocations at the same budget.
+    The arrow from S to O is fixed. Successively larger budgets put P(k₁), P(k₂) and P(k₃)
+    farther along the line through O. The arrows from S approach the slope of that line.</desc>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1e3046; }
+    .key, .axis { font-size: 22px; font-weight: 500; }
+    .math, .var { font-family: Cambria, "Times New Roman", serif; }
+    .var { font-style: italic; }
+    .math { font-size: 29px; }
+    .name { font-size: 23px; font-weight: 650; }
+    .teal { fill: #006e63; }
+    .orange { fill: #b54909; }
+    .offset { fill: #52647b; }
+    .change { fill: none; stroke: #d46018; stroke-width: 4.5; stroke-dasharray: 12 8; }
+    .trajectory { fill: none; stroke: #008477; stroke-width: 5; }
+    .small { display: none; }
+    @media (max-width: 580px) {
+      .wide { display: none; }
+      .small { display: inline; }
+      .key, .axis { font-size: 31px; }
+      .name { font-size: 34px; }
+      .math { font-size: 40px; }
+    }
+  </style>
+  <defs>
+    <marker id="change" markerUnits="userSpaceOnUse" viewBox="0 0 24 20" markerWidth="24" markerHeight="20"
+            refX="12" refY="10" orient="auto">
+      <path d="M0 0 24 10 0 20 5 10Z" fill="#d46018"/>
+    </marker>
+    <marker id="fixed" markerUnits="userSpaceOnUse" viewBox="0 0 22 18" markerWidth="22" markerHeight="18"
+            refX="11" refY="9" orient="auto">
+      <path d="M0 0 22 9 0 18 4 9Z" fill="#52647b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="616" fill="#fff"/>
+  <rect x="1" y="1" width="998" height="614" rx="15" stroke="#dbe3eb" stroke-width="2" fill="none"/>
+  <path stroke="#dde5ed" stroke-width="1.5" d="M28 70H972"/>
+  <g>
+    <path class="trajectory" d="M72 37h64"/>
+    <circle cx="104" cy="37" r="9" fill="#008477" stroke="white" stroke-width="4"/>
+    <text class="key wide" x="154" y="45">Optimal scaling trajectory</text>
+    <text class="key small" x="154" y="47">Optimal trajectory</text>
+    <path class="change" d="M535 37H579H603" marker-mid="url(#change)"/>
+    <text class="key wide" x="624" y="45">Scaling from the fixed start</text>
+    <text class="key small" x="624" y="47">Scaling from <tspan class="var">S</tspan></text>
+  </g>
+
+  <!-- Schematic in log coordinates. S and O lie on a single budget line.
+       Each P(k) is on the ray from O. Arrowheads sit inside the segments. -->
+  <path d="M86 96V530H956" fill="none" stroke="#8495aa" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text class="axis" x="521" y="584">Model parameters (ln <tspan class="var">N</tspan>)</text>
+    <text class="axis" transform="translate(40 313) rotate(-90)">Training tokens (ln <tspan class="var">D</tspan>)</text>
+  </g>
+  <path d="M86 302L390 530" stroke="#93a3b8" stroke-width="2.5" stroke-dasharray="8 7"/>
+  <path class="trajectory" d="M207.714 530L836 90.2"/>
+  <path d="M158 356L230 410L302 464" fill="none" stroke="#52647b" stroke-width="4" marker-mid="url(#fixed)"/>
+  <g class="change" marker-mid="url(#change)">
+    <path d="M158 356L330.89 341.465L497 327.5"/>
+    <path d="M158 356L446.51 277.235L647 222.5"/>
+    <path d="M158 356L579.74 198.59L797 117.5"/>
+  </g>
+  <g stroke="#fff" stroke-width="4" fill="#008477">
+    <circle cx="158" cy="356" r="12" fill="#d46018"/>
+    <circle cx="302" cy="464" r="12"/>
+    <circle cx="497" cy="327.5" r="12"/>
+    <circle cx="647" cy="222.5" r="12"/>
+    <circle cx="797" cy="117.5" r="12"/>
+  </g>
+
+  <text class="math" x="139" y="152">1 &lt; <tspan class="var">k</tspan>₁ &lt; <tspan class="var">k</tspan>₂ &lt; <tspan class="var">k</tspan>₃</text>
+  <text class="name orange" x="133" y="306"><tspan class="var">S</tspan> · Start</text>
+  <text class="math offset" x="116" y="463">(<tspan class="var">δ</tspan>, −<tspan class="var">δ</tspan>)</text>
+  <text class="name teal" x="343" y="474"><tspan class="var">O</tspan> · Initial optimum</text>
+  <g class="math">
+    <text class="teal" x="536" y="341"><tspan class="var">P</tspan>(<tspan class="var">k</tspan>₁)</text>
+    <text class="teal" x="686" y="236"><tspan class="var">P</tspan>(<tspan class="var">k</tspan>₂)</text>
+    <text class="teal" x="836" y="131"><tspan class="var">P</tspan>(<tspan class="var">k</tspan>₃)</text>
+  </g>
+</svg>

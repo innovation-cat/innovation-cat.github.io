@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="528" viewBox="0 0 1064 528"
+     role="img" aria-labelledby="title description" lang="en">
+  <title id="title">DeepSeekMath 7B across four stages</title>
+  <desc id="description">MATH accuracy was 12.5% for the starting model, 36.2% after math training,
+    46.8% after instruction tuning, 51.7% after reinforcement learning, and 60.9% with a vote
+    across 64 solutions. The prompt format changed after mid-training.</desc>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+    .title { font-size: 26px; font-weight: 700; fill: #151a23; }
+    .subtitle { font-size: 17px; fill: #505866; }
+    .label { font-size: 19px; font-weight: 700; fill: #171c25; }
+    .score { font-size: 21px; font-weight: 700; text-anchor: end; }
+    .track { fill: #eff1f4; }
+    .note, .change { font-size: 16px; fill: #4c5563; }
+    .change { font-weight: 600; text-anchor: end; }
+    .foot { font-size: 15px; fill: #586170; }
+    .compact { display: none; }
+    @media (max-width: 720px) {
+      .subtitle, .note, .change, .foot { display: none; }
+      .title { font-size: 48px; transform: translateY(23px); }
+      .compact { display: inline; font-size: 36px; fill: #505866; }
+      .label, .score { font-size: 40px; }
+      .stages { transform: translate(32px, 67px); }
+    }
+  </style>
+  <rect width="1064" height="528" fill="#fff"/>
+  <rect x=".75" y=".75" width="1062.5" height="526.5" rx="17" stroke="#dee2e8" stroke-width="1.5" fill="none"/>
+  <g transform="translate(32 0)">
+    <text class="title" y="44">DeepSeekMath 7B across four stages</text>
+    <text class="subtitle" y="73">Bars show MATH accuracy. Changes are in percentage points relative to the previous stage.</text>
+    <text class="compact" y="116">MATH accuracy · Shao et al. (2024)</text>
+  </g>
+
+  <!-- All tracks span 0–100%. Each percentage point occupies 10 units. -->
+  <g class="stages" transform="translate(32 0)">
+    <g transform="translate(0 115)">
+      <text class="label">Pre-training</text>
+      <text class="score" x="1000" fill="#2466d6">12.5%</text>
+      <rect class="track" y="12" width="1000" height="22" rx="6"/>
+      <rect y="12" width="125" height="22" rx="6" fill="#3b82f6"/>
+      <text class="note" y="57">DeepSeek-Coder-Base-v1.5 before math training</text>
+      <text class="change" x="1000" y="57">Baseline</text>
+    </g>
+    <g transform="translate(0 206)">
+      <text class="label">Mid-training</text>
+      <text class="score" x="1000" fill="#b45a00">36.2%</text>
+      <rect class="track" y="12" width="1000" height="22" rx="6"/>
+      <rect y="12" width="362" height="22" rx="6" fill="#dc7907"/>
+      <text class="note" y="57">500 billion additional tokens, mostly from math sources</text>
+      <text class="change" x="1000" y="57">+23.7 pts</text>
+    </g>
+    <g transform="translate(0 297)">
+      <text class="label">Post-training</text>
+      <text class="score" x="1000" fill="#06796f"><tspan fill="#11877e">46.8%</tspan> → 51.7%</text>
+      <rect class="track" y="12" width="1000" height="22" rx="6"/>
+      <rect y="12" width="517" height="22" rx="6" fill="#087a70"/>
+      <path d="M6 12 H468 V34 H6 Q0 34 0 28 V18 Q0 12 6 12" fill="#14a093"/>
+      <line x1="468" y1="12" x2="468" y2="34" stroke="#fff" stroke-width="2"/>
+      <text class="note" y="57">Instruction tuning on 776,000 worked examples, then reinforcement learning</text>
+      <text class="change" x="1000" y="57">+15.5 pts*</text>
+    </g>
+    <g transform="translate(0 388)">
+      <text class="label">Test-time scaling</text>
+      <text class="score" x="1000" fill="#7541d6">60.9%</text>
+      <rect class="track" y="12" width="1000" height="22" rx="6"/>
+      <rect y="12" width="609" height="22" rx="6" fill="#8b5cf6"/>
+      <text class="note" y="57">The most frequent answer across 64 solutions per problem</text>
+      <text class="change" x="1000" y="57">+9.2 pts</text>
+    </g>
+  </g>
+  <g class="foot" transform="translate(32 0)">
+    <line x1="0" y1="471" x2="1000" y2="471" stroke="#dfe3e9"/>
+    <text y="503">* The first two tests included worked examples in the prompt. The last two used direct questions.</text>
+    <text x="1000" y="503" text-anchor="end">Shao et al. (2024) · arXiv:2402.03300</text>
+  </g>
+</svg>

@@ -1,0 +1,582 @@
+
+<!-- Interactive Test-Time Compute Allocation -->
+<link rel="stylesheet" href="data-mixture.css">
+<script src="slider-theme.js"></script>
+<div class="tts-widget">
+
+  <style>
+    .tts-widget {
+      --token-color: #4386e9;
+      --width-color: #159e94;
+      --depth-color: #9464dd;
+      --agent-color: #d49138;
+      --text-color: #202124;
+      --secondary-color: #666666;
+      --border-color: #e5e7eb;
+      --track-color: #f1f2f4;
+      --background-color: #ffffff;
+
+      width: 100%;
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 24px;
+      box-sizing: border-box;
+
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+      color: var(--text-color);
+      background: var(--background-color);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      line-height: 1.6;
+    }
+
+    .tts-widget * {
+      box-sizing: border-box;
+    }
+
+    .tts-widget .tts-title {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-color);
+    }
+
+    .tts-widget .tts-subtitle {
+      margin: 0 0 24px;
+      color: var(--secondary-color);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       Slider controls
+       ========================= */
+
+    .tts-widget .tts-control {
+      margin-bottom: 22px;
+    }
+
+    .tts-widget .tts-control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .tts-widget .tts-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tts-widget .tts-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .tts-widget .tts-value {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Scaling colors */
+
+    .tts-widget .tts-token {
+      --accent: var(--token-color);
+    }
+
+    .tts-widget .tts-width {
+      --accent: var(--width-color);
+    }
+
+    .tts-widget .tts-depth {
+      --accent: var(--depth-color);
+    }
+
+    .tts-widget .tts-agent {
+      --accent: var(--agent-color);
+    }
+
+    /* =========================
+       Results
+       ========================= */
+
+    .tts-widget .tts-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .tts-widget .tts-result-label {
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: var(--secondary-color);
+    }
+
+    .tts-widget .tts-result-value {
+      font-size: 32px;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    /* =========================
+       Mathematical expression
+       ========================= */
+
+    .tts-widget .tts-equation {
+      margin: 30px 0;
+      padding: 12px 0;
+
+      text-align: center;
+      font-family: "Cambria Math", "STIX Two Math",
+        "Times New Roman", serif;
+      font-size: clamp(18px, 3vw, 25px);
+      line-height: 1.6;
+      font-variant-numeric: lining-nums;
+      overflow-wrap: anywhere;
+    }
+
+    /* =========================
+       Reset button
+       ========================= */
+
+    .tts-widget .tts-reset {
+      display: block;
+      width: 100%;
+      padding: 11px 18px;
+
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+
+      color: var(--text-color);
+      background: transparent;
+      border: 1px solid #d1d5db;
+      border-radius: 24px;
+      cursor: pointer;
+
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .tts-widget .tts-reset:hover {
+      background: var(--track-color);
+      border-color: #9ca3af;
+    }
+
+    .tts-widget .tts-reset:active {
+      transform: scale(0.995);
+    }
+
+    .tts-widget .tts-reset:focus-visible {
+      outline: 2px solid var(--token-color);
+      outline-offset: 3px;
+    }
+
+    /* =========================
+       Footnote
+       ========================= */
+
+    .tts-widget .tts-footnote {
+      margin: 16px 0 0;
+      color: var(--secondary-color);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       Responsive layout
+       ========================= */
+
+    @media (max-width: 600px) {
+      .tts-widget {
+        padding: 18px;
+        border-radius: 12px;
+      }
+
+      .tts-widget .tts-title {
+        font-size: 20px;
+      }
+
+      .tts-widget .tts-subtitle {
+        font-size: 14px;
+      }
+
+      .tts-widget .tts-label,
+      .tts-widget .tts-value {
+        font-size: 14px;
+      }
+
+      .tts-widget .tts-control-header {
+        gap: 6px;
+      }
+
+      .tts-widget .tts-result-value {
+        font-size: 26px;
+      }
+
+      .tts-widget .tts-result-label {
+        font-size: 13px;
+      }
+
+      .tts-widget .tts-results {
+        gap: 14px;
+      }
+
+      .tts-widget .tts-footnote {
+        font-size: 12px;
+      }
+    }
+
+    /* Optional automatic dark mode */
+
+    @media (prefers-color-scheme: dark) {
+      .tts-widget {
+        --text-color: #f3f4f6;
+        --secondary-color: #a1a1aa;
+        --border-color: #3f3f46;
+        --track-color: #333338;
+        --background-color: #18181b;
+
+        --token-color: #78aaff;
+        --width-color: #38c7bb;
+        --depth-color: #b69aef;
+        --agent-color: #e8b45f;
+      }
+
+      .tts-widget .tts-reset {
+        border-color: #52525b;
+      }
+    }
+  </style>
+
+  <!-- Title -->
+
+  <h2 class="tts-title">
+    Interactive Test-Time Compute Allocation
+  </h2>
+
+  <p class="tts-subtitle">
+    Illustrative model with normalized per-token
+    computation proportional to recurrent depth.
+  </p>
+
+  <!-- 1. Token-wise Scaling -->
+
+  <div class="tts-control tts-token">
+
+    <div class="tts-control-header">
+      <label class="tts-label" for="tts-slider-t">
+        <span class="tts-dot"></span>
+        Token-wise — T
+      </label>
+
+      <output class="tts-value" data-output="T"
+              for="tts-slider-t">
+        512 tokens
+      </output>
+    </div>
+
+    <input
+      id="tts-slider-t"
+      class="tts-slider"
+      data-variable="T"
+      type="range"
+      min="128"
+      max="4096"
+      step="128"
+      value="512"
+      aria-label="Reasoning token budget"
+    >
+
+  </div>
+
+  <!-- 2. Width-wise Scaling -->
+
+  <div class="tts-control tts-width">
+
+    <div class="tts-control-header">
+      <label class="tts-label" for="tts-slider-n">
+        <span class="tts-dot"></span>
+        Width-wise — N
+      </label>
+
+      <output class="tts-value" data-output="N"
+              for="tts-slider-n">
+        4 trajectories
+      </output>
+    </div>
+
+    <input
+      id="tts-slider-n"
+      class="tts-slider"
+      data-variable="N"
+      type="range"
+      min="1"
+      max="16"
+      step="1"
+      value="4"
+      aria-label="Number of candidate trajectories"
+    >
+
+  </div>
+
+  <!-- 3. Latent-depth Scaling -->
+
+  <div class="tts-control tts-depth">
+
+    <div class="tts-control-header">
+      <label class="tts-label" for="tts-slider-k">
+        <span class="tts-dot"></span>
+        Latent-depth — K
+      </label>
+
+      <output class="tts-value" data-output="K"
+              for="tts-slider-k">
+        2 iterations
+      </output>
+    </div>
+
+    <input
+      id="tts-slider-k"
+      class="tts-slider"
+      data-variable="K"
+      type="range"
+      min="1"
+      max="12"
+      step="1"
+      value="2"
+      aria-label="Number of recurrent iterations"
+    >
+
+  </div>
+
+  <!-- 4. System-level / Agentic Scaling -->
+
+  <div class="tts-control tts-agent">
+
+    <div class="tts-control-header">
+      <label class="tts-label" for="tts-slider-h">
+        <span class="tts-dot"></span>
+        System-level — H
+      </label>
+
+      <output class="tts-value" data-output="H"
+              for="tts-slider-h">
+        2 rounds
+      </output>
+    </div>
+
+    <input
+      id="tts-slider-h"
+      class="tts-slider"
+      data-variable="H"
+      type="range"
+      min="1"
+      max="10"
+      step="1"
+      value="2"
+      aria-label="Number of agent execution rounds"
+    >
+
+  </div>
+
+  <!-- Computation results -->
+
+  <div class="tts-results" aria-live="polite">
+
+    <div class="tts-result">
+      <div class="tts-result-label">
+        Normalized computation
+      </div>
+
+      <div class="tts-result-value" data-result="total">
+        8,192
+      </div>
+    </div>
+
+    <div class="tts-result">
+      <div class="tts-result-label">
+        Relative to 128 × 1 × 1 × 1
+      </div>
+
+      <div class="tts-result-value" data-result="relative">
+        64×
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Dynamic mathematical equation -->
+
+  <div class="tts-equation" data-result="equation">
+    512 × 4 × 2 × 2 = 8192
+  </div>
+
+  <!-- Reset configuration -->
+
+  <button class="tts-reset" type="button">
+    Reset configuration
+  </button>
+
+  <!-- Explanation -->
+
+  <p class="tts-footnote">
+    This simplified multiplicative model excludes prefill,
+    caching, tool execution, verification, and orchestration
+    costs. It illustrates compute allocation rather than
+    predicting actual FLOPs or model performance.
+  </p>
+
+  <!-- JavaScript -->
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Locate the current widget.
+      const widget = document.currentScript.closest(".tts-widget");
+
+      // Default configuration.
+      const defaults = {
+        T: 512,
+        N: 4,
+        K: 2,
+        H: 2
+      };
+
+      // Baseline computation: 128 × 1 × 1 × 1.
+      const BASELINE = 128;
+
+      // Number formatting.
+      const formatter = new Intl.NumberFormat("en-US", {
+        maximumFractionDigits: 2
+      });
+
+      // Scaling controls.
+      const sliders = {
+        T: widget.querySelector('[data-variable="T"]'),
+        N: widget.querySelector('[data-variable="N"]'),
+        K: widget.querySelector('[data-variable="K"]'),
+        H: widget.querySelector('[data-variable="H"]')
+      };
+
+      // Slider value labels.
+      const outputs = {
+        T: widget.querySelector('[data-output="T"]'),
+        N: widget.querySelector('[data-output="N"]'),
+        K: widget.querySelector('[data-output="K"]'),
+        H: widget.querySelector('[data-output="H"]')
+      };
+
+      // Result elements.
+      const totalElement =
+        widget.querySelector('[data-result="total"]');
+
+      const relativeElement =
+        widget.querySelector('[data-result="relative"]');
+
+      const equationElement =
+        widget.querySelector('[data-result="equation"]');
+
+      const resetButton =
+        widget.querySelector(".tts-reset");
+
+      // Format a quantity with singular/plural units.
+      function formatQuantity(value, singular, plural) {
+        return formatter.format(value) + " " +
+          (value === 1 ? singular : plural);
+      }
+
+      // Update the entire widget.
+      function update() {
+
+        // Read current slider values.
+        const T = Number(sliders.T.value);
+        const N = Number(sliders.N.value);
+        const K = Number(sliders.K.value);
+        const H = Number(sliders.H.value);
+
+        // Simplified normalized computation.
+        const total = T * N * K * H;
+
+        // Relative computation against baseline.
+        const relative = total / BASELINE;
+
+        // Update slider labels.
+        outputs.T.textContent =
+          formatQuantity(T, "token", "tokens");
+
+        outputs.N.textContent =
+          formatQuantity(N, "trajectory", "trajectories");
+
+        outputs.K.textContent =
+          formatQuantity(K, "iteration", "iterations");
+
+        outputs.H.textContent =
+          formatQuantity(H, "round", "rounds");
+
+        // Update computation results.
+        totalElement.textContent =
+          formatter.format(total);
+
+        relativeElement.textContent =
+          formatter.format(relative) + "×";
+
+        // Update mathematical expression.
+        equationElement.textContent =
+          `${T} × ${N} × ${K} × ${H} = ${total}`;
+
+        // Improve screen-reader descriptions.
+        Object.keys(sliders).forEach(function (key) {
+          sliders[key].setAttribute(
+            "aria-valuetext",
+            outputs[key].textContent
+          );
+        });
+      }
+
+      // Listen to real-time slider changes.
+      Object.values(sliders).forEach(function (slider) {
+        slider.addEventListener("input", update);
+      });
+
+      // Reset all sliders to their defaults.
+      resetButton.addEventListener("click", function () {
+
+        Object.keys(defaults).forEach(function (key) {
+          sliders[key].value = defaults[key];
+        });
+
+        update();
+      });
+
+      // Initialize widget.
+      update();
+
+    })();
+  </script>
+
+</div>

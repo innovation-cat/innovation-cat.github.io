@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title description" lang="en">
+  <title id="title">A Unified Mathematical Framework</title>
+  <desc id="description">Part I connects resources, strategies, cost and performance. The same framework applies to four stages. Pre-training builds capabilities from model capacity and data. Mid-training develops them through a data curriculum and continued training. Post-training refines them through supervision, preferences and experience. Test-time scaling applies them through tokens, search width, latent depth and agentic steps. Their shared goal is resource-efficient performance improvement.</desc>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; }
+    .part { font-size: 23px; font-weight: 700; letter-spacing: 2px; }
+    .title { font-size: 51px; font-weight: 700; letter-spacing: -.85px; }
+    .subtitle { font-size: 29px; fill: #3c4c63; }
+    .stage { font-size: 32px; font-weight: 700; letter-spacing: -.55px; }
+    .item, .goal { font-size: 25px; fill: #314159; }
+    .goal { font-size: 26px; letter-spacing: -.22px; }
+    .result { font-size: 35px; font-weight: 700; letter-spacing: -.6px; }
+  </style>
+  <rect width="1200" height="720" fill="#fff"/>
+  <g fill="#0d203e">
+  <g id="framework">
+    <text x="602" y="45" font-size="23" letter-spacing="4" font-weight="700" fill="#425576">PART I</text>
+    <text x="600" y="110" class="title">A Unified Mathematical Framework</text>
+    <text x="600" y="157" class="subtitle">Resources<tspan fill="#879ab2" font-size="22">&#160; &#160;•&#160; &#160;</tspan>Strategies<tspan fill="#879ab2" font-size="22">&#160; &#160;•&#160; &#160;</tspan>Cost<tspan fill="#879ab2" font-size="22">&#160; &#160;•&#160; &#160;</tspan>Performance</text>
+  </g>
+  <g id="connectors" fill="none" stroke="#91a5bf" stroke-width="2" stroke-linecap="round">
+    <path d="M600 182V210 M168 239V218Q168 210 176 210H1024Q1032 210 1032 218V239 M456 210V239 M744 210V239"/>
+    <path d="M312 269V586 M600 269V586 M888 269V586" stroke="#d2dce7" stroke-width="1.6"/>
+  </g>
+  <g id="part-II" transform="translate(168,0)">
+    <circle cy="239" r="13" fill="#1463C8" fill-opacity=".085"/>
+    <circle cy="239" r="7.5" fill="#1463C8"/>
+    <text class="part" y="291" fill="#1463C8" dx="1">PART II</text>
+    <text class="stage" y="337">Pre-training</text>
+    <text class="item" y="389">Model capacity</text>
+    <text class="item" y="426">Training data</text>
+    <text class="goal" y="562"><tspan font-weight="700" fill="#1463C8">Acquire</tspan> capabilities</text>
+  </g>
+  <g id="part-III" transform="translate(456,0)">
+    <circle cy="239" r="13" fill="#007D72" fill-opacity=".085"/>
+    <circle cy="239" r="7.5" fill="#007D72"/>
+    <text class="part" y="291" fill="#007D72" dx="1">PART III</text>
+    <text class="stage" y="337">Mid-training</text>
+    <text class="item" y="389">Data curriculum</text>
+    <text class="item" y="426">Continued training</text>
+    <text class="goal" y="562"><tspan font-weight="700" fill="#007D72">Develop</tspan> capabilities</text>
+  </g>
+  <g id="part-IV" transform="translate(744,0)">
+    <circle cy="239" r="13" fill="#7140BB" fill-opacity=".085"/>
+    <circle cy="239" r="7.5" fill="#7140BB"/>
+    <text class="part" y="291" fill="#7140BB" dx="1">PART IV</text>
+    <text class="stage" y="337">Post-training</text>
+    <text class="item" y="389">Supervision</text>
+    <text class="item" y="426">Preferences</text>
+    <text class="item" y="463">Experience</text>
+    <text class="goal" y="562"><tspan font-weight="700" fill="#7140BB">Refine</tspan> capabilities</text>
+  </g>
+  <g id="part-V" transform="translate(1032,0)">
+    <circle cy="239" r="13" fill="#BD4C0D" fill-opacity=".085"/>
+    <circle cy="239" r="7.5" fill="#BD4C0D"/>
+    <text class="part" y="291" fill="#BD4C0D" dx="1">PART V</text>
+    <text class="stage" y="337">Test-time scaling</text>
+    <text class="item" y="389">Tokens</text>
+    <text class="item" y="426">Search width</text>
+    <text class="item" y="463">Latent depth</text>
+    <text class="item" y="500">Agentic steps</text>
+    <text class="goal" y="562"><tspan font-weight="700" fill="#BD4C0D">Apply</tspan> capabilities</text>
+  </g>
+  <g id="shared-goal">
+    <path d="M36 612H1164" stroke="#9badc2" stroke-width="1.8"/>
+    <text x="600" y="677" class="result">Resource-Efficient Performance Improvement</text>
+  </g>
+  </g>
+</svg>

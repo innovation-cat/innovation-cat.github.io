@@ -1,0 +1,136 @@
+/* Numbered citations, bibliography and the optional source preview. */
+.page__content :is(.article-cite, .ref-back, .ref-number) {
+  color: var(--theme-accent);
+  font: 600 .9em/1.25 var(--theme-font-body);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.page__content :is(.article-cite, .ref-entry) {
+  scroll-margin-block-start: 100px;
+  border-radius: 5px;
+}
+
+.page__content .article-cite {
+  display: inline-block;
+  padding-inline: .15em;
+  margin-inline: -.1em;
+  text-align: center;
+}
+
+.page__content :is(.article-cite, .ref-back, .ref-title, .cite-preview):focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 3px;
+}
+
+.page__content :is(.article-cite, .ref-back):hover,
+.page__content .ref-back[aria-current="location"] {
+  color: var(--theme-on-accent);
+  background: var(--theme-accent);
+}
+
+.page__content .article-references {
+  margin: .75em 0 1.8em;
+  padding: 0;
+  list-style: none;
+  font-size: .95em;
+}
+
+.page__content .ref-entry {
+  display: grid;
+  grid-template-columns: 3ch 1fr;
+  align-items: baseline;
+  gap: .85em;
+  margin: 0;
+  padding: .52em .4em;
+  line-height: 1.55;
+  color: var(--theme-body);
+  outline-offset: 2px;
+}
+
+.page__content .ref-number {
+  text-align: right;
+}
+
+.page__content .ref-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.page__content .ref-title {
+  color: var(--theme-accent);
+  text-underline-offset: .16em;
+  text-decoration-thickness: 1px;
+}
+
+.page__content .ref-back {
+  display: inline-block;
+  min-width: 1.65em;
+  padding: .2em .35em;
+  border-radius: .4em;
+  background: var(--theme-soft);
+  font-size: .8em;
+  text-align: center;
+}
+
+.page__content .ref-highlight {
+  background: var(--theme-soft);
+  box-shadow: -3px 0 var(--theme-accent);
+}
+
+.page__content .article-cite.ref-highlight {
+  color: var(--theme-on-accent);
+  background: var(--theme-accent);
+  box-shadow: 0 0 0 3px var(--theme-accent);
+}
+
+/* The whole preview links to the original source. */
+.page__content .cite-preview {
+  position: fixed;
+  z-index: 60;
+  display: grid;
+  gap: 6px;
+  box-sizing: border-box;
+  width: min(360px, 100vw - 24px);
+  padding: 15px 17px;
+  border: 1px solid var(--theme-line);
+  border-radius: 12px;
+  background: var(--theme-surface);
+  box-shadow: 0 8px 30px var(--theme-shadow), 0 2px 6px var(--theme-shadow);
+  color: var(--theme-muted);
+  font: 400 14px/1.45 var(--theme-font-body);
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition: none;
+}
+
+.page__content .cite-preview strong {
+  color: var(--theme-ink);
+  font-size: 16px;
+}
+
+.page__content .cite-preview__link {
+  color: var(--theme-accent);
+  font-weight: 600;
+}
+
+.page__content .cite-preview:hover .cite-preview__link {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .page__content .article-cite {
+    min-width: 24px;
+    line-height: 24px;
+    margin-block: -3px;
+  }
+  .page__content .ref-entry { gap: .6em; padding-inline: 0; }
+  .page__content .ref-back { padding: .42em .55em; }
+}
+
+@media print {
+  .page__content :is(.ref-back, .cite-preview) { display: none; }
+}

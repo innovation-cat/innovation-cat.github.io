@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360"
+     role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">From small training runs to a full-scale loss prediction</title>
+  <desc id="desc">Sweep model size and token count at each budget. Fit a power law to the best
+    validation loss at each budget, then predict the loss at a larger budget.</desc>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+    .step { font-size: 32px; font-weight: 700; text-anchor: middle; }
+    .label { font-size: 28px; font-weight: 650; fill: #182c44; }
+    .detail { font-size: 23px; fill: #465c74; }
+    .small { display: none; }
+    @media (max-width: 580px) {
+      .wide { display: none; }
+      .small { display: inline; }
+      .step { font-size: 38px; }
+      .label { font-size: 39px; }
+      .detail { font-size: 33px; }
+    }
+  </style>
+
+  <rect x="1" y="1" width="998" height="358" rx="16" fill="#fff" stroke="#dbe3ed" stroke-width="2"/>
+  <g fill="none" stroke="#8a9bb0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M72 106v26m-10-10 10 10 10-10"/>
+    <path d="M72 226v26m-10-10 10 10 10-10"/>
+  </g>
+  <g>
+    <rect x="36" y="24" width="72" height="72" rx="15" fill="#edf4ff"/>
+    <text class="step" x="72" y="72" fill="#2466b6">01</text>
+    <text class="label" x="138" y="50">Small-scale experiments</text>
+    <text class="detail wide" x="138" y="88">Vary model size and token count at each small compute budget.</text>
+    <text class="detail small" x="138" y="101">Try different model sizes at each budget.</text>
+  </g>
+  <g transform="translate(0 120)">
+    <rect x="36" y="24" width="72" height="72" rx="15" fill="#f4effe"/>
+    <text class="step" x="72" y="72" fill="#7542b2">02</text>
+    <text class="label" x="138" y="50">Empirical fitting</text>
+    <text class="detail wide" x="138" y="88">Fit a power law to the lowest validation loss at each budget.</text>
+    <text class="detail small" x="138" y="101">Fit a curve to the best loss at each budget.</text>
+  </g>
+  <g transform="translate(0 240)">
+    <rect x="36" y="24" width="72" height="72" rx="15" fill="#fff4e2"/>
+    <text class="step" x="72" y="72" fill="#aa5c08">03</text>
+    <text class="label" x="138" y="50">Large-scale extrapolation</text>
+    <text class="detail wide" x="138" y="88">Extend the curve to predict the loss at the target budget.</text>
+    <text class="detail small" x="138" y="101">Predict the loss at the target budget.</text>
+  </g>
+</svg>

@@ -1,0 +1,605 @@
+# The order here determines reference numbers. Keep each group together.
+# Cite by stable ID in the post, e.g. {% include cite.html id="kaplan2020,hoffmann2022" %}.
+# For arXiv links the year is the first submission year. Additional publication details are optional.
+
+# Base objectives and pre-training
+- id: ho2020
+  group: pre
+  authors: Ho, Jain and Abbeel
+  year: 2020
+  title: "Denoising Diffusion Probabilistic Models"
+  url: https://arxiv.org/abs/2006.11239
+- id: lipman2022
+  group: pre
+  authors: Lipman et al.
+  year: 2022
+  note: ICLR 2023
+  title: "Flow Matching for Generative Modeling"
+  url: https://arxiv.org/abs/2210.02747
+- id: kaplan2020
+  group: pre
+  authors: Kaplan et al.
+  year: 2020
+  title: "Scaling Laws for Neural Language Models"
+  url: https://arxiv.org/abs/2001.08361
+- id: hoffmann2022
+  group: pre
+  authors: Hoffmann et al.
+  year: 2022
+  title: "Training Compute-Optimal Large Language Models"
+  url: https://arxiv.org/abs/2203.15556
+- id: deepseek-v3
+  group: pre
+  authors: DeepSeek-AI
+  year: 2024
+  title: "DeepSeek-V3 Technical Report"
+  url: https://arxiv.org/abs/2412.19437
+- id: dit
+  group: pre
+  authors: Peebles and Xie
+  year: 2022
+  note: ICCV 2023
+  title: "Scalable Diffusion Models with Transformers"
+  url: https://arxiv.org/abs/2212.09748
+- id: abra
+  group: pre
+  authors: Chickering et al.
+  year: 2026
+  note: revised December 8
+  title: "Abra: Scaling Diffusion Image Training"
+  url: https://arxiv.org/abs/2608.17286
+- id: video-dit
+  group: pre
+  authors: Yin et al.
+  year: 2024
+  note: CVPR 2025
+  title: "Towards Precise Scaling Laws for Video Diffusion Transformers"
+  url: https://arxiv.org/abs/2411.17470
+- id: chinchilla-replication
+  group: pre
+  authors: Besiroglu et al.
+  year: 2024
+  title: "Chinchilla Scaling: A replication attempt"
+  url: https://arxiv.org/abs/2404.10102
+- id: transformer
+  group: pre
+  authors: Vaswani et al.
+  year: 2017
+  title: "Attention Is All You Need"
+  url: https://arxiv.org/abs/1706.03762
+- id: math-benchmark
+  group: pre
+  authors: Hendrycks et al.
+  year: 2021
+  title: "Measuring Mathematical Problem Solving With the MATH Dataset"
+  url: https://arxiv.org/abs/2103.03874
+- id: fid
+  group: pre
+  authors: Heusel et al.
+  year: 2017
+  title: "GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium"
+  url: https://arxiv.org/abs/1706.08500
+- id: fvd
+  group: pre
+  authors: Unterthiner et al.
+  year: 2018
+  title: "Towards Accurate Generative Models of Video: A New Metric & Challenges"
+  url: https://arxiv.org/abs/1812.01717
+- id: henighan2020
+  group: pre
+  authors: Henighan et al.
+  year: 2020
+  title: "Scaling Laws for Autoregressive Generative Modeling"
+  url: https://arxiv.org/abs/2010.14701
+- id: gpt4-report
+  group: pre
+  authors: OpenAI
+  year: 2023
+  title: "GPT-4 Technical Report"
+  url: https://arxiv.org/abs/2303.08774
+- id: porian2024
+  group: pre
+  authors: Porian et al.
+  year: 2024
+  title: "Resolving Discrepancies in Compute-Optimal Scaling of Language Models"
+  url: https://arxiv.org/abs/2406.19146
+
+# Continued training and curricula
+- id: bridging
+  group: mid
+  authors: Liu, Neubig and Xiong
+  year: 2026
+  note: ICML
+  title: "Midtraining Bridges Pretraining and Posttraining Distributions"
+  url: https://proceedings.mlr.press/v306/liu26cz.html
+- id: olmo3
+  group: mid
+  authors: Team Olmo
+  year: 2025
+  note: revised 2026
+  title: "Olmo 3"
+  url: https://arxiv.org/abs/2512.13961
+- id: domain-adaptation
+  group: mid
+  authors: Gururangan et al.
+  year: 2020
+  note: ACL
+  title: "Don’t Stop Pretraining: Adapt Language Models to Domains and Tasks"
+  url: https://aclanthology.org/2020.acl-main.740/
+- id: wan
+  group: mid
+  authors: Team Wan
+  year: 2025
+  title: "Wan: Open and Advanced Large-Scale Video Generative Models"
+  url: https://arxiv.org/html/2503.20314v1
+- id: sd3
+  group: mid
+  authors: Esser et al.
+  year: 2024
+  title: "Scaling Rectified Flow Transformers for High-Resolution Image Synthesis"
+  url: https://arxiv.org/html/2403.03206v1
+- id: krea2
+  group: mid
+  authors: Lee et al.
+  year: 2026
+  note: Krea
+  title: "Krea 2 Technical Report"
+  url: https://www.krea.ai/blog/krea-2-technical-report
+- id: cosmos3
+  group: mid
+  authors: NVIDIA
+  year: 2026
+  title: "Cosmos 3: Omnimodal World Models for Physical AI"
+  url: https://arxiv.org/html/2606.02800v4
+- id: curriculum
+  group: mid
+  authors: Bengio et al.
+  year: 2009
+  note: ICML
+  title: "Curriculum Learning"
+  url: https://icml.cc/2009/papers/119.pdf
+- id: doremi
+  group: mid
+  authors: Xie et al.
+  year: 2023
+  title: "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining"
+  url: https://arxiv.org/abs/2305.10429
+- id: mixing-laws
+  group: mid
+  authors: Ye et al.
+  year: 2024
+  title: "Data Mixing Laws: Optimizing Data Mixtures by Predicting Language Modeling Performance"
+  url: https://arxiv.org/abs/2403.16952
+- id: sheared-llama
+  group: mid
+  authors: Xia et al.
+  year: 2023
+  title: "Sheared LLaMA: Accelerating Language Model Pre-training via Structured Pruning"
+  url: https://arxiv.org/abs/2310.06694
+- id: continual
+  group: mid
+  authors: Ibrahim et al.
+  year: 2024
+  title: "Simple and Scalable Strategies to Continually Pre-train Large Language Models"
+  url: https://arxiv.org/abs/2403.08763
+- id: rope
+  group: mid
+  authors: Su et al.
+  year: 2021
+  title: "RoFormer: Enhanced Transformer with Rotary Position Embedding"
+  url: https://arxiv.org/abs/2104.09864
+- id: position-interpolation
+  group: mid
+  authors: Chen et al.
+  year: 2023
+  title: "Extending Context Window of Large Language Models via Positional Interpolation"
+  url: https://arxiv.org/abs/2306.15595
+- id: yarn
+  group: mid
+  authors: Peng et al.
+  year: 2023
+  title: "YaRN: Efficient Context Window Extension of Large Language Models"
+  url: https://arxiv.org/abs/2309.00071
+- id: ewc
+  group: mid
+  authors: Kirkpatrick et al.
+  year: 2016
+  title: "Overcoming catastrophic forgetting in neural networks"
+  url: https://arxiv.org/abs/1612.00796
+- id: gqa
+  group: mid
+  authors: Ainslie et al.
+  year: 2023
+  title: "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints"
+  url: https://arxiv.org/abs/2305.13245
+- id: long-context
+  group: mid
+  authors: Qiao et al.
+  year: 2026
+  title: "Don't Stop Long-Context Continual Pre-Training Too Early: An Empirical Scaling Law"
+  url: https://arxiv.org/abs/2610.29352
+- id: cmr-scaling
+  group: mid
+  authors: Gu et al.
+  year: 2024
+  note: EMNLP
+  title: "CMR Scaling Law: Predicting Critical Mixture Ratios for Continual Pre-training of Language Models"
+  url: https://aclanthology.org/2024.emnlp-main.903/
+
+# Post-training and feedback
+- id: instructgpt
+  group: post
+  authors: Ouyang et al.
+  year: 2022
+  title: "Training language models to follow instructions with human feedback"
+  url: https://arxiv.org/abs/2203.02155
+- id: flan
+  group: post
+  authors: Chung et al.
+  year: 2022
+  title: "Scaling Instruction-Finetuned Language Models"
+  url: https://arxiv.org/abs/2210.11416
+- id: lima
+  group: post
+  authors: Zhou et al.
+  year: 2023
+  title: "LIMA: Less Is More for Alignment"
+  url: https://arxiv.org/abs/2305.11206
+- id: orca
+  group: post
+  authors: Mukherjee et al.
+  year: 2023
+  title: "Orca: Progressive Learning from Complex Explanation Traces of GPT-4"
+  url: https://arxiv.org/abs/2306.02707
+- id: dpo
+  group: post
+  authors: Rafailov et al.
+  year: 2023
+  title: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
+  url: https://arxiv.org/abs/2305.18290
+- id: diffusion-dpo
+  group: post
+  authors: Wallace et al.
+  year: 2023
+  title: "Diffusion Model Alignment Using Direct Preference Optimization"
+  url: https://arxiv.org/abs/2311.12908
+- id: dpo-data
+  group: post
+  authors: Pan et al.
+  year: 2025
+  title: "What Matters in Data for DPO?"
+  url: https://arxiv.org/abs/2508.18312
+- id: dpo-sampling
+  group: post
+  authors: Xiao et al.
+  year: 2025
+  title: "Finding the Sweet Spot: Preference Data Construction for Scaling Preference Optimization"
+  url: https://arxiv.org/abs/2502.16825
+- id: rlhf
+  group: post
+  authors: Bai et al.
+  year: 2022
+  title: "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback"
+  url: https://arxiv.org/abs/2204.05862
+- id: rlhf-scaling
+  group: post
+  authors: Hou et al.
+  year: 2024
+  title: "Does RLHF Scale? Exploring the Impacts From Data, Model, and Method"
+  url: https://arxiv.org/abs/2412.06000
+- id: ppo
+  group: post
+  authors: Schulman et al.
+  year: 2017
+  title: "Proximal Policy Optimization Algorithms"
+  url: https://arxiv.org/abs/1707.06347
+- id: grpo
+  group: post
+  authors: Shao et al.
+  year: 2024
+  title: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+  url: https://arxiv.org/abs/2402.03300
+- id: deepseek-r1
+  group: post
+  authors: DeepSeek-AI
+  year: 2025
+  title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+  url: https://arxiv.org/html/2501.12948v1
+- id: flow-grpo
+  group: post
+  authors: Liu et al.
+  year: 2025
+  title: "Flow-GRPO: Training Flow Matching Models via Online RL"
+  url: https://arxiv.org/abs/2505.05470
+- id: video-rl
+  group: post
+  authors: Wang et al.
+  year: 2026
+  title: "Token-Level Video Reinforcement Learning"
+  url: https://arxiv.org/abs/2610.01973
+- id: openai-o1
+  group: post
+  authors: OpenAI
+  year: 2024
+  title: "Learning to reason with LLMs"
+  url: https://openai.com/index/learning-to-reason-with-llms/
+- id: rl-compute
+  group: post
+  authors: Khatri et al.
+  year: 2025
+  title: "The Art of Scaling Reinforcement Learning Compute for LLMs"
+  url: https://arxiv.org/abs/2510.13786
+- id: isocompute
+  group: post
+  authors: Cheng et al.
+  year: 2026
+  title: "IsoCompute Playbook: Optimally Scaling Sampling Compute for LLM RL"
+  url: https://arxiv.org/abs/2603.12151
+- id: ultrafeedback
+  group: post
+  authors: Cui et al.
+  year: 2023
+  title: "UltraFeedback: Boosting Language Models with Scaled AI Feedback"
+  url: https://arxiv.org/abs/2310.01377
+- id: zephyr
+  group: post
+  authors: Tunstall et al.
+  year: 2023
+  title: "Zephyr: Direct Distillation of LM Alignment"
+  url: https://arxiv.org/abs/2310.16944
+- id: rl-textbook
+  group: post
+  authors: Sutton and Barto
+  year: 2018
+  note: 2nd ed., MIT Press
+  title: "Reinforcement Learning: An Introduction"
+  url: https://mitpress.mit.edu/9780262039246/reinforcement-learning/
+- id: conciserl
+  group: post
+  authors: Dumitru et al.
+  year: 2025
+  title: "ConciseRL: Conciseness-Guided Reinforcement Learning for Efficient Reasoning Models"
+  url: https://arxiv.org/abs/2505.17250
+
+# Test-time compute and search
+- id: snell2024
+  group: test
+  authors: Snell et al.
+  year: 2024
+  title: "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters"
+  url: https://arxiv.org/abs/2408.03314
+- id: diffusion-inference
+  group: test
+  authors: Ma et al.
+  year: 2025
+  title: "Inference-Time Scaling for Diffusion Models beyond Scaling Denoising Steps"
+  url: https://arxiv.org/abs/2501.09732
+- id: video-t1
+  group: test
+  authors: Liu et al.
+  year: 2025
+  title: "Video-T1: Test-Time Scaling for Video Generation"
+  url: https://arxiv.org/abs/2503.18942
+- id: cot
+  group: test
+  authors: Wei et al.
+  year: 2022
+  title: "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models"
+  url: https://arxiv.org/abs/2201.11903
+- id: extended-thinking
+  group: test
+  authors: Anthropic
+  year: 2025
+  title: "Claude 3.7 Sonnet and Claude Code"
+  url: https://www.anthropic.com/news/claude-3-7-sonnet
+- id: s1
+  group: test
+  authors: Muennighoff et al.
+  year: 2025
+  title: "s1: Simple test-time scaling"
+  url: https://arxiv.org/abs/2501.19393
+- id: scratchpads
+  group: test
+  authors: Nye et al.
+  year: 2021
+  title: "Show Your Work: Scratchpads for Intermediate Computation with Language Models"
+  url: https://arxiv.org/abs/2112.00114
+- id: tale
+  group: test
+  authors: Han et al.
+  year: 2024
+  title: "Token-Budget-Aware LLM Reasoning"
+  url: https://arxiv.org/abs/2412.18547
+- id: overthinking
+  group: test
+  authors: Chen et al.
+  year: 2024
+  title: "Do NOT Think That Much for 2+3=? On the Overthinking of o1-Like LLMs"
+  url: https://arxiv.org/abs/2412.21187
+- id: verifiers
+  group: test
+  authors: Cobbe et al.
+  year: 2021
+  title: "Training Verifiers to Solve Math Word Problems"
+  url: https://arxiv.org/abs/2110.14168
+- id: self-consistency
+  group: test
+  authors: Wang et al.
+  year: 2022
+  title: "Self-Consistency Improves Chain of Thought Reasoning in Language Models"
+  url: https://arxiv.org/abs/2203.11171
+- id: beam
+  group: test
+  authors: Freitag and Al-Onaizan
+  year: 2017
+  title: "Beam Search Strategies for Neural Machine Translation"
+  url: https://arxiv.org/abs/1702.01806
+- id: tot
+  group: test
+  authors: Yao et al.
+  year: 2023
+  title: "Tree of Thoughts: Deliberate Problem Solving with Large Language Models"
+  url: https://arxiv.org/abs/2305.10601
+- id: rap
+  group: test
+  authors: Hao et al.
+  year: 2023
+  title: "Reasoning with Language Model is Planning with World Model"
+  url: https://arxiv.org/abs/2305.14992
+- id: prm
+  group: test
+  authors: Lightman et al.
+  year: 2023
+  title: "Let's Verify Step by Step"
+  url: https://arxiv.org/abs/2305.20050
+- id: diverse
+  group: test
+  authors: Chung et al.
+  year: 2025
+  title: "Revisiting Test-Time Scaling: A Survey and a Diversity-Aware Method for Efficient Reasoning"
+  url: https://arxiv.org/abs/2506.04611
+- id: reward-overoptimization
+  group: test
+  authors: Gao, Schulman and Hilton
+  year: 2022
+  title: "Scaling Laws for Reward Model Overoptimization"
+  url: https://arxiv.org/abs/2210.10760
+- id: universal
+  group: test
+  authors: Dehghani et al.
+  year: 2018
+  title: "Universal Transformers"
+  url: https://arxiv.org/abs/1807.03819
+- id: looped
+  group: test
+  authors: Yang et al.
+  year: 2023
+  title: "Looped Transformers are Better at Learning Learning Algorithms"
+  url: https://arxiv.org/abs/2311.12424
+- id: huginn
+  group: test
+  authors: Geiping et al.
+  year: 2025
+  title: "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach"
+  url: https://arxiv.org/abs/2502.05171
+- id: ouro
+  group: test
+  authors: Zhu et al.
+  year: 2025
+  title: "Scaling Latent Reasoning via Looped Language Models"
+  url: https://arxiv.org/abs/2510.25741
+- id: act
+  group: test
+  authors: Graves
+  year: 2016
+  title: "Adaptive Computation Time for Recurrent Neural Networks"
+  url: https://arxiv.org/abs/1603.08983
+- id: equilibrium
+  group: test
+  authors: Bai, Kolter and Koltun
+  year: 2019
+  title: "Deep Equilibrium Models"
+  url: https://arxiv.org/abs/1909.01377
+- id: self-refine
+  group: test
+  authors: Madaan et al.
+  year: 2023
+  title: "Self-Refine: Iterative Refinement with Self-Feedback"
+  url: https://arxiv.org/abs/2303.17651
+- id: critic
+  group: test
+  authors: Gou et al.
+  year: 2023
+  title: "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing"
+  url: https://arxiv.org/abs/2305.11738
+- id: reflexion
+  group: test
+  authors: Shinn et al.
+  year: 2023
+  title: "Reflexion: Language Agents with Verbal Reinforcement Learning"
+  url: https://arxiv.org/abs/2303.11366
+- id: react
+  group: test
+  authors: Yao et al.
+  year: 2022
+  title: "ReAct: Synergizing Reasoning and Acting in Language Models"
+  url: https://arxiv.org/abs/2210.03629
+- id: rewoo
+  group: test
+  authors: Xu et al.
+  year: 2023
+  title: "ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models"
+  url: https://arxiv.org/abs/2305.18323
+- id: toolformer
+  group: test
+  authors: Schick et al.
+  year: 2023
+  title: "Toolformer: Language Models Can Teach Themselves to Use Tools"
+  url: https://arxiv.org/abs/2302.04761
+- id: deep-research
+  group: test
+  authors: OpenAI
+  year: 2025
+  title: "Introducing deep research"
+  url: https://openai.com/index/introducing-deep-research/
+- id: autogen
+  group: test
+  authors: Wu et al.
+  year: 2023
+  title: "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation"
+  url: https://arxiv.org/abs/2308.08155
+- id: debate
+  group: test
+  authors: Du et al.
+  year: 2023
+  title: "Improving Factuality and Reasoning in Language Models through Multiagent Debate"
+  url: https://arxiv.org/abs/2305.14325
+- id: lats
+  group: test
+  authors: Zhou et al.
+  year: 2023
+  title: "Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models"
+  url: https://arxiv.org/abs/2310.04406
+- id: agent-scaling
+  group: test
+  authors: Li et al.
+  year: 2026
+  title: "Evaluating Test-Time Scaling of General LLM Agents"
+  url: https://arxiv.org/abs/2602.18998
+- id: agent-coding
+  group: test
+  authors: Kim et al.
+  year: 2026
+  title: "Scaling Test-Time Compute for Agentic Coding"
+  url: https://arxiv.org/abs/2604.16529
+- id: cot-expressivity
+  group: test
+  authors: Merrill and Sabharwal
+  year: 2023
+  title: "The Expressive Power of Transformers with Chain of Thought"
+  url: https://arxiv.org/abs/2310.07923
+- id: humaneval
+  group: test
+  authors: Chen et al.
+  year: 2021
+  title: "Evaluating Large Language Models Trained on Code"
+  url: https://arxiv.org/abs/2107.03374
+- id: diverse-paths
+  group: test
+  authors: Li et al.
+  year: 2022
+  title: "Making Large Language Models Better Reasoners with Step-Aware Verifier"
+  url: https://arxiv.org/abs/2206.02336
+- id: inference-demand
+  group: test
+  authors: Sardana et al.
+  year: 2023
+  note: ICML 2024
+  title: "Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws"
+  url: https://arxiv.org/abs/2401.00448
+- id: train-to-test
+  group: test
+  authors: Roberts et al.
+  year: 2026
+  title: "Test-Time Scaling Makes Overtraining Compute-Optimal"
+  url: https://arxiv.org/abs/2604.01411

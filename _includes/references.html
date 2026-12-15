@@ -1,0 +1,17 @@
+<ol class="article-references" role="list">
+  {%- for source in site.data.references[page.bibliography] -%}
+    {%- if source.group != include.group -%}{%- continue -%}{%- endif -%}
+    {%- assign count = citation_log | where_exp: "id", "id == source.id" | size -%}
+    {%- assign number = forloop.index -%}
+    <li class="ref-entry" id="ref-{{ source.id }}" tabindex="-1" value="{{ number }}">
+      <span class="ref-number">[{{ number }}]</span>
+      <div class="ref-body">
+        <span class="ref-authors">{{ source.authors | escape }} ({{ source.year }}{% if source.note %}, {{ source.note | escape }}{% endif %})</span>.
+        <a class="ref-title" href="{{ source.url | escape }}">{{ source.title | escape }}</a>.
+        {% for occurrence in (1..count) %}
+          <a class="ref-back" role="doc-backlink" href="#cite-{{ source.id }}-{{ occurrence }}" aria-label="Return to citation {{ occurrence }} of {{ count }} for reference {{ number }}">↩{% if count > 1 %}{{ occurrence }}{% endif %}</a>
+        {% endfor %}
+      </div>
+    </li>
+  {%- endfor -%}
+</ol>

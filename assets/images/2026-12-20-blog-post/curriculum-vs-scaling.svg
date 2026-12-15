@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="704" viewBox="0 0 1000 704"
+     role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">A curriculum within one run and optimal mixtures across budgets</title>
+  <desc id="desc">At left, three consecutive blocks of ten billion tokens contain 50, 50 and
+    100 percent math. At right, three independent runs starting from the same checkpoint use
+    10, 30 and 60 billion general tokens plus 20, 30 and 30 billion math tokens. The shares
+    in the first run match the totals on the left. All allocations are illustrative.</desc>
+  <style>
+    svg { fill: #172d45; }
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; }
+    .section { font-size: 23px; font-weight: 700; letter-spacing: 2px; }
+    .title { font-size: 36px; font-weight: 700; letter-spacing: -.6px; }
+    .note { font-size: 26px; fill: #405773; }
+    .tick { font-size: 23px; fill: #496078; font-variant-numeric: tabular-nums; }
+    .axis { stroke: #8499b1; stroke-width: 2.5; fill: none; }
+    .guide { stroke: #d8e3ed; stroke-width: 2; stroke-dasharray: 7 6; fill: none; }
+    .value { font-size: 28px; font-weight: 650; fill: #fff; font-variant-numeric: tabular-nums; }
+    .general { fill: #2768b9; }
+    .math { fill: #008271; }
+    .blue { fill: #195da5; }
+    .teal { fill: #007568; }
+    .label { font-size: 28px; font-weight: 600; }
+    .var { font: italic 33px Cambria, Georgia, serif; }
+    @media (max-width: 580px) {
+      .section, .tick { font-size: 28px; }
+      .note, .value, .label { font-size: 31px; }
+      .title { font-size: 40px; }
+      .var { font-size: 36px; }
+    }
+  </style>
+  <rect x="1" y="1" width="998" height="702" rx="19" fill="#fff" stroke="#dae3ee" stroke-width="2"/>
+  <path d="M500 25V620 M32 637H968" stroke="#dae3ee" stroke-width="2"/>
+  <text class="section blue" x="250" y="44">SECTION 7</text>
+  <text class="section teal" x="750" y="44">SECTION 8</text>
+  <text class="title" x="250" y="91">Within one run</text>
+  <text class="title" x="750" y="91">Across runs</text>
+  <text class="note" x="250" y="133">Share of each 10B block</text>
+  <text class="note" x="750" y="133">Billions of tokens per run</text>
+
+  <!-- Section 7.2: two 50/50 blocks and one all-math block, 30B tokens in total. -->
+  <g transform="translate(106 174)">
+    <path class="guide" d="M0 0H369 M0 171H369"/>
+    <path class="axis" d="M0 -9V342H370"/>
+    <g class="tick">
+      <text x="-52" y="9">100%</text>
+      <text x="-45" y="180">50%</text>
+      <text x="-37" y="351">0%</text>
+    </g>
+    <g class="general">
+      <rect x="17" y="171" width="98" height="171"/>
+      <rect x="137" y="171" width="98" height="171"/>
+    </g>
+    <g class="math">
+      <rect x="17" width="98" height="171"/>
+      <rect x="137" width="98" height="171"/>
+      <rect x="257" width="98" height="342"/>
+    </g>
+    <g class="value">
+      <text x="66" y="95">50%</text><text x="66" y="266">50%</text>
+      <text x="186" y="95">50%</text><text x="186" y="266">50%</text>
+      <text x="306" y="181">100%</text>
+    </g>
+    <g class="tick">
+      <text x="66" y="380">0–10B</text>
+      <text x="186" y="380">10–20B</text>
+      <text x="306" y="380">20–30B</text>
+    </g>
+  </g>
+
+  <!-- Figure 11: each bar begins at the same checkpoint. 1B tokens = 3.8 units. -->
+  <g transform="translate(576 174)">
+    <path class="guide" d="M0 0H395 M0 114H395 M0 228H395"/>
+    <path class="axis" d="M0 -9V342H396"/>
+    <g class="tick">
+      <text x="-30" y="9">90</text><text x="-30" y="123">60</text>
+      <text x="-30" y="237">30</text><text x="-30" y="351">0</text>
+    </g>
+    <g class="general">
+      <rect x="24" y="304" width="98" height="38"/>
+      <rect x="151" y="228" width="98" height="114"/>
+      <rect x="278" y="114" width="98" height="228"/>
+    </g>
+    <g class="math">
+      <rect x="24" y="228" width="98" height="76"/>
+      <rect x="151" y="114" width="98" height="114"/>
+      <rect x="278" width="98" height="114"/>
+    </g>
+    <g class="value">
+      <text x="73" y="276">20</text><text x="73" y="333">10</text>
+      <text x="200" y="181">30</text><text x="200" y="295">30</text>
+      <text x="327" y="67">30</text><text x="327" y="238">60</text>
+    </g>
+    <g class="tick">
+      <text x="73" y="380">30B</text>
+      <text x="200" y="380">60B</text>
+      <text x="327" y="380">90B</text>
+    </g>
+  </g>
+  <rect x="22" y="573" width="456" height="49" rx="10" fill="#edf5ff"/>
+  <rect x="522" y="573" width="456" height="49" rx="10" fill="#e6f7f3"/>
+  <text class="label blue" x="250" y="608">Training progress <tspan class="var">t</tspan></text>
+  <text class="label teal" x="750" y="608">Total budget <tspan class="var">D</tspan></text>
+  <rect class="general" x="258" y="658" width="25" height="25" rx="5"/>
+  <text class="note" x="394" y="681">General text</text>
+  <rect class="math" x="590" y="658" width="25" height="25" rx="5"/>
+  <text class="note" x="686" y="681">Math</text>
+</svg>

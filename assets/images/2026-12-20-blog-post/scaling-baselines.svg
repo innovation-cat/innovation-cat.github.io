@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="616" viewBox="0 0 1000 616" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Different starting allocations, one target at ten times the compute</title>
+  <desc id="desc">The data-heavy start requires more growth in parameters. The model-heavy start requires more growth in tokens. The green arrow connects the two optima.</desc>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1e3046; }
+    .tick, .detail { font-size: 19px; fill: #52647b; font-variant-numeric: tabular-nums; }
+    .var, .formula { font-family: Cambria, "Times New Roman", serif; }
+    .var { font-style: italic; }
+    .axis, .key, .note { font-size: 21px; font-weight: 500; }
+    .label { font-size: 23px; font-weight: 650; }
+    .formula { font-size: 24px; }
+    .teal { fill: #006e63; }
+    .annotations text { paint-order: stroke; stroke: #fff; stroke-width: 8px; stroke-linejoin: round; }
+    .budget { stroke: #8395a9; stroke-width: 2.6; stroke-dasharray: 9 8; fill: none; }
+    .trajectory { fill: none; stroke: #008477; stroke-width: 5; }
+    .amber { fill: #b54909; }
+    .change { fill: none; stroke: #d46018; stroke-width: 4.5; stroke-dasharray: 12 8; }
+    .small { display: none; }
+    @media (max-width: 580px) {
+      .wide { display: none; }
+      .small { display: inline; }
+      .key, .tick { font-size: 31px; }
+      .axis { font-size: 29px; }
+      .label, .formula { font-size: 36px; }
+      .detail, .note { font-size: 31px; }
+    }
+  </style>
+  <defs>
+    <marker id="change" markerUnits="userSpaceOnUse" viewBox="0 0 24 20" markerWidth="24" markerHeight="20" refX="12" refY="10" orient="auto"><path d="M0 0 24 10 0 20 5 10Z" fill="#d46018"/></marker>
+    <marker id="trajectory" markerUnits="userSpaceOnUse" viewBox="0 0 24 20" markerWidth="24" markerHeight="20" refX="12" refY="10" orient="auto"><path d="M0 0 24 10 0 20 5 10Z" fill="#008477"/></marker>
+  </defs>
+  <rect width="1000" height="616" fill="white"/>
+  <rect x="1" y="1" width="998" height="614" rx="15" stroke="#dbe3eb" stroke-width="2" fill="none"/>
+  <path stroke="#dde5ed" stroke-width="1.5" d="M28 70H972"/>
+  <g>
+    <path class="trajectory" d="M75 37h66"/>
+    <circle cx="108" cy="37" r="9" fill="#008477" stroke="white" stroke-width="4"/>
+    <text class="key wide" x="158" y="45">From the initial optimum</text>
+    <text class="key small" x="158" y="47">Optimal start</text>
+    <path class="change" d="M527 37L571.2 37L595 37" marker-mid="url(#change)"/>
+    <text class="key wide" x="610" y="45">From an imbalanced start</text>
+    <text class="key small" x="610" y="47">Other starts</text>
+  </g>
+  <!-- (x, y) = (423 + 205 log2 n, 364 − 119 log2 d). Here n and d are multiples of the initial optimum.
+       Budgets satisfy nd = k. Optima are (k^(14/31), k^(17/31)). -->
+  <g fill="none">
+    <path stroke="#e6ebf1" stroke-width="1.5" d="M218 86V516 M423 86V516 M628 86V516 M833 86V516 M114 483H960 M114 364H960 M114 245H960 M114 126H960"/>
+    <path stroke="#8495aa" stroke-width="2" d="M114 86V516H960"/>
+    <path class="budget" d="M114 184.629L684.849 516 M625.088 86L960 280.413"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="tick" x="218" y="546">0.5×</text>
+    <text class="tick" x="423" y="546">1×</text>
+    <text class="tick" x="628" y="546">2×</text>
+    <text class="tick" x="833" y="546">4×</text>
+    <text class="axis" x="537" y="591">Model parameters (log <tspan class="var">N</tspan>)</text>
+    <text class="axis" transform="translate(36 299) rotate(-90)">Training tokens (log <tspan class="var">D</tspan>)</text>
+  </g>
+  <g text-anchor="end">
+    <text class="tick" x="101" y="490"><tspan class="wide">0.5×</tspan><tspan class="small">½×</tspan></text>
+    <text class="tick" x="101" y="371">1×</text>
+    <text class="tick" x="101" y="252">2×</text>
+    <text class="tick" x="101" y="133">4×</text>
+  </g>
+  <path class="trajectory" opacity=".5" d="M207.36 516L817.394 86"/>
+  <path class="trajectory" d="M423 364L604.452 236.098L730.546 147.217" marker-mid="url(#trajectory)"/>
+  <path class="change" d="M218 245L525.528 186.33L730.546 147.217" marker-mid="url(#change)"/>
+  <path class="change" d="M628 483L689.528 281.53L730.546 147.217" marker-mid="url(#change)"/>
+  <circle cx="628" cy="483" r="11" fill="#d46018" stroke="white" stroke-width="4"/>
+  <circle cx="218" cy="245" r="11" fill="#d46018" stroke="white" stroke-width="4"/>
+  <circle cx="423" cy="364" r="12" fill="#008477" stroke="white" stroke-width="4"/>
+  <circle cx="730.546" cy="147.217" r="18" fill="#008477" stroke="white" stroke-width="4"/>
+  <circle cx="730.546" cy="147.217" r="7" fill="#008477" stroke="white" stroke-width="4"/>
+  <g class="annotations">
+    <text class="label amber wide" x="236" y="177">Data-heavy</text>
+    <text class="formula wide" x="236" y="207"><tspan class="var">pa</tspan> &gt; <tspan class="var">qb</tspan></text>
+    <text class="detail wide" x="146" y="319">Initial budget <tspan class="var">C</tspan>₀</text>
+    <text class="label teal wide" x="350" y="365" text-anchor="end">Initial optimum</text>
+    <text class="formula wide" x="350" y="395" text-anchor="end"><tspan class="var">pa</tspan> = <tspan class="var">qb</tspan></text>
+    <text class="label amber wide" x="686" y="445">Model-heavy</text>
+    <text class="formula wide" x="686" y="474"><tspan class="var">pa</tspan> &lt; <tspan class="var">qb</tspan></text>
+    <text class="label teal wide" x="802" y="155">New optimum</text>
+    <text class="detail wide" x="802" y="183">(2.83×, 3.53×)</text>
+    <text class="detail wide" x="956" y="316" text-anchor="end">New budget 10<tspan class="var">C</tspan>₀</text>
+    <text class="label amber small" x="184" y="161">Data-heavy</text>
+    <text class="formula small" x="184" y="210"><tspan class="var">pa</tspan> &gt; <tspan class="var">qb</tspan></text>
+    <text class="formula small" x="144" y="296"><tspan class="var">C</tspan>₀</text>
+    <text class="label teal small" x="330" y="356" text-anchor="end">Optimum</text>
+    <text class="formula small" x="330" y="405" text-anchor="end"><tspan class="var">pa</tspan> = <tspan class="var">qb</tspan></text>
+    <text class="label amber small" x="694" y="430">Model-heavy</text>
+    <text class="formula small" x="694" y="478"><tspan class="var">pa</tspan> &lt; <tspan class="var">qb</tspan></text>
+    <text class="label teal small" x="810" y="164">Target</text>
+    <text class="formula small" x="947" y="330" text-anchor="end">10<tspan class="var">C</tspan>₀</text>
+  </g>
+</svg>

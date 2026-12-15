@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="616" viewBox="0 0 1000 616" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">One optimal allocation for each compute budget</title>
+  <desc id="desc">Each gray dashed line represents one budget. The four intersections with the optimal trajectory give the best allocations for those budgets.</desc>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #1e3046; }
+    .tick, .detail { font-size: 19px; fill: #52647b; font-variant-numeric: tabular-nums; }
+    .var, .formula { font-family: Cambria, "Times New Roman", serif; }
+    .var { font-style: italic; }
+    .axis, .key, .note { font-size: 21px; font-weight: 500; }
+    .label { font-size: 23px; font-weight: 650; }
+    .formula { font-size: 24px; }
+    .teal { fill: #006e63; }
+    .annotations text { paint-order: stroke; stroke: #fff; stroke-width: 8px; stroke-linejoin: round; }
+    .budget { stroke: #8395a9; stroke-width: 2.6; stroke-dasharray: 9 8; fill: none; }
+    .trajectory { fill: none; stroke: #008477; stroke-width: 5; }
+    .small { display: none; }
+    @media (max-width: 580px) {
+      .wide { display: none; }
+      .small { display: inline; }
+      .key, .tick { font-size: 31px; }
+      .axis { font-size: 29px; }
+      .label, .formula { font-size: 36px; }
+      .detail, .note { font-size: 31px; }
+    }
+  </style>
+  <rect width="1000" height="616" fill="white"/>
+  <rect x="1" y="1" width="998" height="614" rx="15" stroke="#dbe3eb" stroke-width="2" fill="none"/>
+  <path stroke="#dde5ed" stroke-width="1.5" d="M28 70H972"/>
+  <g>
+    <path class="trajectory" d="M111 37h66"/>
+    <circle cx="144" cy="37" r="9" fill="#008477" stroke="white" stroke-width="4"/>
+    <text class="key wide" x="195" y="45">Optimal scaling trajectory</text>
+    <text class="key small" x="195" y="47">Optimal trajectory</text>
+    <path class="budget" d="M552 37h66"/>
+    <text class="key wide" x="638" y="45">Fixed compute budget</text>
+    <text class="key small" x="638" y="47">Fixed budget</text>
+  </g>
+  <!-- (x, y) = (270 + 104 log2 n, 464 − 60 log2 d). Here n and d are multiples of the initial optimum.
+       Budgets satisfy nd = k. Optima are (k^(14/31), k^(17/31)). -->
+  <g fill="none">
+    <path stroke="#e6ebf1" stroke-width="1.5" d="M166 86V510 M270 86V510 M374 86V510 M478 86V510 M582 86V510 M686 86V510 M790 86V510 M894 86V510 M114 464H960 M114 404H960 M114 344H960 M114 284H960 M114 224H960 M114 164H960 M114 104H960"/>
+    <path stroke="#8495aa" stroke-width="2" d="M114 86V510H960"/>
+    <path class="budget" d="M114 374L349.733 510 M114 174.684L695.214 510 M305.761 86L960 463.446 M651.242 86L960 264.13"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="tick" x="166" y="546">0.5×</text>
+    <text class="tick" x="270" y="546">1×</text>
+    <text class="tick" x="374" y="546">2×</text>
+    <text class="tick" x="478" y="546">4×</text>
+    <text class="tick" x="582" y="546">8×</text>
+    <text class="tick" x="686" y="546">16×</text>
+    <text class="tick" x="790" y="546">32×</text>
+    <text class="tick" x="894" y="546">64×</text>
+    <text class="axis" x="537" y="591">Model parameters (log <tspan class="var">N</tspan>)</text>
+    <text class="axis" transform="translate(36 299) rotate(-90)">Training tokens (log <tspan class="var">D</tspan>)</text>
+  </g>
+  <g text-anchor="end">
+    <text class="tick" x="101" y="471">1×</text>
+    <text class="tick" x="101" y="411">2×</text>
+    <text class="tick" x="101" y="351">4×</text>
+    <text class="tick" x="101" y="291">8×</text>
+    <text class="tick" x="101" y="231">16×</text>
+    <text class="tick" x="101" y="171">32×</text>
+    <text class="tick" x="101" y="111">64×</text>
+  </g>
+  <path class="trajectory" d="M204.337 510L809.576 86"/>
+  <circle cx="270" cy="464" r="12" fill="#008477" stroke="white" stroke-width="4"/>
+  <circle cx="426.023" cy="354.698" r="12" fill="#008477" stroke="white" stroke-width="4"/>
+  <circle cx="582.047" cy="245.396" r="12" fill="#008477" stroke="white" stroke-width="4"/>
+  <circle cx="738.07" cy="136.094" r="12" fill="#008477" stroke="white" stroke-width="4"/>
+  <g class="annotations">
+    <text class="label teal wide" x="340" y="458"><tspan class="var">C</tspan>₀</text>
+    <text class="detail wide" x="340" y="485">(1×, 1×)</text>
+    <text class="label teal small" x="345" y="475"><tspan class="var">C</tspan>₀</text>
+    <text class="label teal wide" x="496.023" y="348.698">10<tspan class="var">C</tspan>₀</text>
+    <text class="detail wide" x="496.023" y="375.698">(2.83×, 3.53×)</text>
+    <text class="label teal small" x="501.023" y="365.698">10<tspan class="var">C</tspan>₀</text>
+    <text class="label teal wide" x="652.047" y="239.396">100<tspan class="var">C</tspan>₀</text>
+    <text class="detail wide" x="652.047" y="266.396">(8×, 12.50×)</text>
+    <text class="label teal small" x="657.047" y="256.396">100<tspan class="var">C</tspan>₀</text>
+    <text class="label teal wide" x="808.07" y="130.094">1,000<tspan class="var">C</tspan>₀</text>
+    <text class="detail wide" x="808.07" y="157.094">(22.64×, 44.17×)</text>
+    <text class="label teal small" x="813.07" y="147.094">1,000<tspan class="var">C</tspan>₀</text>
+  </g>
+</svg>

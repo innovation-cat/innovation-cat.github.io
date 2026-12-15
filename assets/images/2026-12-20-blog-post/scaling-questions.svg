@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="920" viewBox="0 0 1000 920"
+     role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">How a fitted scaling law determines the optimal allocation and scaling trajectory</title>
+  <desc id="desc">The upper chart shows contours of equal predicted loss for model size N and
+    training tokens D. A single dashed compute budget line touches a contour at the blue optimum.
+    Solving for several budgets connects the optimal allocations along the teal trajectory.
+    The lower chart plots the minimum predicted loss at each compute budget C.</desc>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #172d45; }
+    .problem { font-size: 21px; font-weight: 700; letter-spacing: 2.3px; }
+    .title { font-size: 33px; font-weight: 650; }
+    .detail { font-size: 25px; fill: #3e536c; }
+    .var { font: italic 27px Cambria, Georgia, serif; fill: #3e536c; }
+    .purple { fill: #7243b5; }
+    .blue { fill: #195da5; }
+    .teal { fill: #007568; }
+    .white { fill: #fff; }
+    .axis { stroke: #8296ad; stroke-width: 2.5; fill: none; }
+    .contour { stroke: #8754ce; stroke-width: 5; fill: none; }
+    .budget { stroke: #6a819a; stroke-width: 3.4; stroke-dasharray: 9 7; fill: none; }
+    .wire { stroke: #74859e; stroke-width: 3.5; fill: none; stroke-linejoin: round; }
+    .point { stroke: white; stroke-width: 4; }
+    .result { font-size: 30px; }
+    .small { display: none; }
+    @media (max-width: 580px) {
+      .wide { display: none; }
+      .small { display: inline; }
+      .title { font-size: 36px; }
+      .problem { font-size: 27px; }
+      .detail { font-size: 30px; }
+      .var { font-size: 34px; }
+      .axis { stroke-width: 3.5; }
+      .budget { stroke-width: 4.2; }
+    }
+  </style>
+  <defs>
+    <clipPath id="plot"><rect width="300" height="170"/></clipPath>
+    <!-- With equal exponents, log N and log D can be scaled so that both loss terms
+         are exponential. This contour passes through its budget tangency at (0,0). -->
+    <path id="iso" d="M-43.93 -165.64
+        C-43.65 -140.21 -43.28 -114.83 -41.25 -90.45
+        C-39.73 -72.16 -37.31 -54.41 -31.47 -38.72
+        C-25.63 -23.02 -16 -9.6 0 0
+        C16 9.6 38.37 15.38 64.53 18.88
+        C90.69 22.39 120.27 23.84 150.75 24.75
+        C191.39 25.97 233.69 26.19 276.07 26.36"/>
+    <g id="axes">
+      <path class="axis" d="M0 0V170H300"/>
+      <text class="var" x="-12" y="18" text-anchor="end">D</text>
+      <text class="var" x="312" y="178">N</text>
+    </g>
+    <path id="fixed" class="budget" d="M-145 -87L145 87"/>
+    <path id="arrow" fill="#74859e" d="M-10 -13L0 3 10 -13Z"/>
+  </defs>
+
+  <rect x="1" y="1" width="998" height="918" rx="19" fill="#fff" stroke="#dae3ee" stroke-width="2"/>
+  <g class="wire">
+    <path d="M500 224V259 M244 290V273Q244 259 258 259H742Q756 259 756 273V290"/>
+    <path d="M244 657V681Q244 695 258 695H742Q756 695 756 681V657 M500 695V723"/>
+    <path d="M476 478H515"/>
+  </g>
+  <use href="#arrow" x="244" y="292"/>
+  <use href="#arrow" x="756" y="292"/>
+  <use href="#arrow" x="500" y="725"/>
+  <use href="#arrow" transform="translate(521 478) rotate(-90)"/>
+
+  <!-- The same three iso-loss curves underlie both optimization problems. -->
+  <rect x="70" y="24" width="860" height="200" rx="20" fill="#f6f2ff" stroke="#cbb6f1" stroke-width="2"/>
+  <g transform="translate(133 54) scale(.81)">
+    <use href="#axes"/>
+    <g class="contour" clip-path="url(#plot)">
+      <use href="#iso" x="82" y="125.8" opacity=".5"/>
+      <use href="#iso" x="150" y="85"/>
+      <use href="#iso" x="218" y="44.2" opacity=".75"/>
+    </g>
+  </g>
+  <g transform="translate(439 0)">
+    <text class="problem purple" y="61">PROBLEM 3</text>
+    <text class="title" y="111">Scaling law</text>
+    <text class="detail" y="157">Predict loss from model size</text>
+    <text class="detail" y="199">and training token count.</text>
+  </g>
+
+  <!-- Each contour is tangent to the budget line at the optimum. -->
+  <rect x="24" y="300" width="440" height="357" rx="20" fill="#f1f7ff" stroke="#b2d0f3" stroke-width="2"/>
+  <rect x="536" y="300" width="440" height="357" rx="20" fill="#edf9f6" stroke="#9bd9cf" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text class="problem blue" x="244" y="338">PROBLEM 1</text>
+    <text class="title" x="244" y="389">Resource allocation</text>
+    <text class="detail" x="244" y="632">One fixed budget</text>
+    <text class="problem teal" x="756" y="338">PROBLEM 2</text>
+    <text class="title" x="756" y="389">Optimal scaling</text>
+    <text class="detail" x="756" y="632">A growing budget</text>
+  </g>
+  <g transform="translate(94 411)">
+    <use href="#axes"/>
+    <g clip-path="url(#plot)">
+      <use class="contour" href="#iso" x="150" y="85"/>
+      <use href="#fixed" x="150" y="85"/>
+    </g>
+    <circle class="point" cx="150" cy="85" r="12" fill="#216dc1"/>
+  </g>
+  <g transform="translate(606 411)">
+    <use href="#axes"/>
+    <g clip-path="url(#plot)">
+      <use href="#fixed" x="82" y="125.8"/>
+      <use href="#fixed" x="150" y="85"/>
+      <use href="#fixed" x="218" y="44.2"/>
+    </g>
+    <path d="M25 160L275 10" stroke="#008878" stroke-width="6"/>
+    <g class="point" fill="#008878">
+      <circle cx="82" cy="125.8" r="11"/>
+      <circle cx="150" cy="85" r="12" fill="#216dc1"/>
+      <circle cx="218" cy="44.2" r="11"/>
+    </g>
+  </g>
+
+  <!-- A different view of the same optima: their loss values against log compute. -->
+  <rect x="70" y="733" width="860" height="163" rx="20" fill="#182f4a"/>
+  <g transform="translate(133 751)">
+    <path d="M0 0V125H244" fill="none" stroke="#9aafc6" stroke-width="2.5"/>
+    <text class="var white" x="-12" y="20" text-anchor="end">L</text>
+    <text class="var white" x="255" y="133">C</text>
+    <path d="M0 6 C20 34.88 40 52.44 60 65.19 C80 77.94 100 85.7 120 91.33 C140 96.96 160 100.38 180 102.87 C200 105.36 220 106.87 240 107.97" stroke="#71dece" stroke-width="5" fill="none"/>
+    <g fill="#71dece" stroke="#182f4a" stroke-width="3.5">
+      <circle cx="42" cy="52.18" r="9"/>
+      <circle cx="120" cy="91.33" r="9" fill="#7cbcff"/>
+      <circle cx="198" cy="104.86" r="9"/>
+    </g>
+  </g>
+  <g transform="translate(439 0)">
+    <text class="title result white wide" y="798">Compute-optimal performance</text>
+    <text class="title white small" y="794">Compute-optimal loss</text>
+    <text class="detail wide" y="845" style="fill:#c9dfef">The lowest predicted loss at each budget</text>
+    <text class="detail small" y="845" style="fill:#c9dfef">The minimum at each budget</text>
+  </g>
+</svg>

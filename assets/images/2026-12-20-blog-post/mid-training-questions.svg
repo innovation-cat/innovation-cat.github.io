@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="940" viewBox="0 0 1000 940"
+     role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Three scaling questions for pre-training and mid-training</title>
+  <desc id="desc">The green point on the compute curve and the outlined 33 percent general,
+    67 percent math mixture illustrate one optimum. The next row compares optimal allocations
+    at three budgets. In billions of tokens, the general and math counts are 10 and 20,
+    30 and 30, then 60 and 30. Prediction compares candidate losses or scores at each budget.</desc>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #172d45; text-anchor: middle; }
+    .stage { font-size: 39px; font-weight: 700; letter-spacing: -.7px; }
+    .question { font-size: 30px; font-weight: 650; }
+    .label { font-size: 26px; fill: #3e536c; }
+    .math { font: italic 31px Cambria, Georgia, serif; }
+    .value { fill: white; font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .blue { fill: #195da5; }
+    .green { fill: #087245; }
+    .teal { fill: #007568; }
+    .general { fill: #2768b9; }
+    .math-data { fill: #008271; }
+    .line { fill: none; stroke: #8095ac; stroke-width: 2.8; }
+    .guide { fill: none; stroke: #21865c; stroke-width: 2.5; stroke-dasharray: 7 6; }
+    .budget { fill: none; stroke: #879bb0; stroke-width: 3; stroke-dasharray: 9 6; }
+    .optimum { fill: #07814f; stroke: white; stroke-width: 3.5; }
+    .model { font: italic 39px Cambria, Georgia, serif; fill: #563992; }
+    @media (max-width: 580px) {
+      .stage { font-size: 43px; }
+      .question { font-size: 35px; }
+      .label, .value { font-size: 31px; }
+      .math { font-size: 34px; }
+      .model { font-size: 42px; }
+    }
+  </style>
+  <defs>
+    <path id="compute" d="M69.79 -188 C73.19 -178.83 76.6 -170.98 80 -164 C86.67 -150.33 93.33 -139.95 100 -131.2 C110 -118.08 120 -108.69 130 -100.92 C140 -93.16 150 -87.12 160 -82 C175 -74.31 190 -68.68 205 -64 C221.67 -58.8 238.33 -54.81 255 -51.45 C276.67 -47.08 298.33 -43.78 320 -41 C340 -38.44 360 -36.34 380 -34.53"/>
+    <g id="axes">
+      <path class="line" d="M0 -190V0H383"/>
+      <text class="math" x="-29" y="-165">D</text>
+      <text class="math" x="403" y="10">N</text>
+    </g>
+    <g id="legend">
+      <rect class="general" x="0" y="-21" width="23" height="23" rx="5"/>
+      <text class="label" x="92">General</text>
+      <rect class="math-data" x="207" y="-21" width="23" height="23" rx="5"/>
+      <text class="label" x="285">Math</text>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="998" height="938" rx="19" fill="#fff" stroke="#dae3ee" stroke-width="2"/>
+  <path d="M500 21V914" stroke="#dae3ee" stroke-width="2"/>
+  <text class="stage blue" x="250" y="54">Pre-training</text>
+  <text class="stage teal" x="750" y="54">Mid-training</text>
+
+  <rect x="18" y="78" width="964" height="57" rx="10" fill="#edf5ff"/>
+  <text class="question blue" x="500" y="117">Problem 1 · Resource allocation</text>
+
+  <!-- Linear axes. Relative to the origin, each marked point satisfies x(-y) = 13,120. -->
+  <g transform="translate(69 368)">
+    <use href="#axes"/>
+    <path class="guide" d="M0 -82H160V0"/>
+    <use href="#compute" fill="none" stroke="#546d8d" stroke-width="4.5"/>
+    <circle cx="80" cy="-164" r="9" fill="#869cb7"/>
+    <circle cx="320" cy="-41" r="9" fill="#869cb7"/>
+    <circle class="optimum" cx="160" cy="-82" r="13"/>
+    <text class="math" x="270" y="-164">C = 6ND</text>
+    <text class="math green" x="240" y="-99">(N*, D*)</text>
+  </g>
+  <use href="#legend" x="594" y="178"/>
+  <g transform="translate(583 201)">
+    <text class="label" x="-35" y="32">A</text>
+    <text class="label green" x="-35" y="96" font-weight="700">B</text>
+    <text class="label" x="-35" y="160">C</text>
+    <rect class="general" width="264.6" height="44" rx="5"/>
+    <rect class="math-data" x="264.6" width="113.4" height="44" rx="5"/>
+    <rect x="-7" y="57" width="392" height="58" rx="11" fill="none" stroke="#07814f" stroke-width="4"/>
+    <rect class="general" y="64" width="126" height="44" rx="5"/>
+    <rect class="math-data" x="126" y="64" width="252" height="44" rx="5"/>
+    <rect class="general" y="128" width="189" height="44" rx="5"/>
+    <rect class="math-data" x="189" y="128" width="189" height="44" rx="5"/>
+    <text class="value" x="132.3" y="32">70%</text>
+    <text class="value" x="321.3" y="32">30%</text>
+    <text class="value" x="63" y="96">33%</text>
+    <text class="value" x="252" y="96">67%</text>
+    <text class="value" x="94.5" y="160">50%</text>
+    <text class="value" x="283.5" y="160">50%</text>
+  </g>
+  <text class="label green" x="250" y="415">Best pair at budget C</text>
+  <text class="label green" x="750" y="415">Best split at 30B tokens</text>
+
+  <rect x="18" y="438" width="964" height="57" rx="10" fill="#e6f7f3"/>
+  <text class="question teal" x="500" y="477">Problem 2 · Optimal scaling</text>
+
+  <!-- The chosen optima scale both N and D by sqrt(k). Each curve has x(-y) = 13,120 k. -->
+  <g transform="translate(69 715)">
+    <use href="#axes"/>
+    <g class="budget">
+      <use href="#compute"/>
+      <path d="M139.57 -188 C146.38 -178.83 153.19 -170.98 160 -164 C170 -153.75 180 -145.37 190 -138.11 C202.09 -129.32 214.18 -122.16 226.27 -115.97 C237.51 -110.21 248.76 -105.29 260 -100.92 C276.67 -94.45 293.33 -89.2 310 -84.65 C333.33 -78.27 356.67 -73.29 380 -69.05"/>
+      <path d="M209.36 -188 C219.57 -178.83 229.79 -170.98 240 -164 C252.38 -155.54 264.75 -148.37 277.13 -142.03 C291.42 -134.7 305.71 -128.49 320 -123 C340 -115.31 360 -109.03 380 -103.58"/>
+    </g>
+    <path d="M94 -48.18L338 -173.225" stroke="#07814f" stroke-width="5" stroke-linecap="round"/>
+    <g class="optimum">
+      <circle cx="160" cy="-82" r="12"/>
+      <circle cx="226.27" cy="-115.97" r="12"/>
+      <circle cx="277.13" cy="-142.03" r="12"/>
+    </g>
+    <g style="paint-order:stroke; stroke:#fff; stroke-width:6px; stroke-linejoin:round">
+      <text class="math" x="46" y="-133">C</text>
+      <text class="math" x="114" y="-154">2C</text>
+      <text class="math" x="182" y="-166">3C</text>
+    </g>
+  </g>
+  <text class="label" x="750" y="537">Billions of tokens · <tspan font-style="italic">D</tspan> = 30B</text>
+  <!-- One billion tokens occupies 4.2 units, with the same two colors as above. -->
+  <g transform="translate(583 556)">
+    <text class="math" x="-34" y="32">D</text>
+    <text class="math" x="-34" y="94">2D</text>
+    <text class="math" x="-34" y="156">3D</text>
+    <path class="budget" d="M42 41L126 62 M126 103L252 124"/>
+    <rect class="general" width="42" height="42" rx="5"/>
+    <rect class="math-data" x="42" width="84" height="42" rx="5"/>
+    <rect class="general" y="62" width="126" height="42" rx="5"/>
+    <rect class="math-data" x="126" y="62" width="126" height="42" rx="5"/>
+    <rect class="general" y="124" width="252" height="42" rx="5"/>
+    <rect class="math-data" x="252" y="124" width="126" height="42" rx="5"/>
+    <text class="value" x="21" y="31">10</text>
+    <text class="value" x="84" y="31">20</text>
+    <text class="value" x="63" y="93">30</text>
+    <text class="value" x="189" y="93">30</text>
+    <text class="value" x="126" y="155">60</text>
+    <text class="value" x="315" y="155">30</text>
+  </g>
+  <text class="label green" x="250" y="762">Optimal scaling trajectory</text>
+  <text class="label" x="750" y="762" font-style="italic">Illustrative example</text>
+
+  <rect x="18" y="784" width="964" height="57" rx="10" fill="#f4efff"/>
+  <text class="question" x="500" y="823" style="fill:#6942a6">Problem 3 · Performance prediction</text>
+  <text class="label" x="250" y="879">Predict validation loss</text>
+  <text class="label" x="750" y="879">Predict the target score</text>
+  <text class="model" x="250" y="921">L(N, D)</text>
+  <text class="model" x="750" y="921">P<tspan dy="5" font-size="24" font-style="normal">mid</tspan><tspan dy="-5">(D, </tspan><tspan font-weight="700">w</tspan>)</text>
+</svg>

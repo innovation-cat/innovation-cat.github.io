@@ -1,0 +1,20 @@
+{%- comment -%}Keep the occurrence log in page scope so return links work even without JS.{%- endcomment -%}
+{%- unless citation_log -%}
+  {%- assign citation_log = "" | split: "," -%}
+{%- endunless -%}
+{%- assign citation_keys = include.id | split: "," -%}
+{%- for key in citation_keys -%}
+  {%- unless forloop.first -%}, {% endunless -%}
+  {%- assign citation_key = key | strip -%}
+  {%- assign citation_found = false -%}
+  {%- for source in site.data.references[page.bibliography] -%}
+    {%- if source.id == citation_key -%}
+      {%- assign citation_found = true -%}
+      {%- assign citation_log = citation_log | push: source.id -%}
+      {%- assign occurrence = citation_log | where_exp: "id", "id == source.id" | size -%}
+      <a class="article-cite" role="doc-biblioref" id="cite-{{ source.id }}-{{ occurrence }}" href="#ref-{{ source.id }}" aria-label="Reference {{ forloop.index }}, {{ source.authors | escape }} ({{ source.year }})">[{{ forloop.index }}]</a>
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- unless citation_found -%}<strong class="missing-citation">[Missing reference {{ citation_key | escape }}]</strong>{%- endunless -%}
+{%- endfor -%}

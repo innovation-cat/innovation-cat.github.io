@@ -1,0 +1,93 @@
+<!-- RL Experience Scaling -->
+<link rel="stylesheet" href="data-mixture.css">
+<script src="slider-theme.js"></script>
+<div class="rl-scaling" data-rl-scaling>
+  <style>
+    .rl-scaling { --rl-blue:#3979c6; --rl-green:#15966b; --rl-muted:#707780; --rl-border:rgba(127,127,127,.22); box-sizing:border-box; max-width:850px; margin:24px auto; padding:22px; border:1px solid var(--rl-border); border-radius:18px; font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:inherit; }
+    .rl-scaling *, .rl-scaling *::before, .rl-scaling *::after { box-sizing:border-box; }
+    .rl-scaling h3 { font-size:22px; margin:0 0 8px; line-height:1.3; color:inherit; }
+    .rl-scaling p { margin:8px 0; }
+    .rl-scaling .rl-caption { opacity:.75; }
+    .rl-scaling .rl-total { font-size:34px; font-weight:750; line-height:1.3; font-variant-numeric:tabular-nums; }
+    .rl-scaling .rl-formula { font:italic 24px Georgia,serif; margin:8px 0; }
+    .rl-scaling .rl-formula sub { font-size:60%; font-style:normal; }
+    .rl-scaling .rl-divider { border:0; border-top:1px solid var(--rl-border); margin:20px 0; }
+    .rl-scaling .rl-control { margin:20px 0; }
+    .rl-scaling .rl-label { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:10px; }
+    .rl-scaling .rl-label output { font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .rl-scaling button:focus-visible { outline:2px solid var(--rl-blue); outline-offset:4px; }
+    .rl-scaling svg { display:block; width:100%; height:auto; overflow:visible; }
+    .rl-scaling button { width:100%; border:1px solid var(--rl-border); border-radius:24px; background:transparent; color:inherit; font:inherit; padding:7px 16px; cursor:pointer; }
+    .rl-scaling button:hover { background:rgba(127,127,127,.09); }
+    @media(max-width:480px) { .rl-scaling { padding:15px; } .rl-scaling .rl-label { font-size:13px; } }
+  </style>
+  <h3>RL Experience Scaling</h3>
+  <p class="rl-caption">Interactive illustration of how different scaling dimensions affect rollout volume.</p>
+  <p class="rl-caption">Total generated rollout tokens</p>
+  <div class="rl-total" data-total aria-live="polite">53.79B</div>
+  <div class="rl-formula">D<sub>rollout</sub> = S × B × G × T</div>
+  <hr class="rl-divider">
+  <div class="rl-control"><label><span class="rl-label"><span>Prompts per batch (B)</span><output data-value="b">256</output></span><input type="range" data-param="b" min="0" max="6" step="1" value="4" aria-label="Prompts per batch"></label></div>
+  <div class="rl-control"><label><span class="rl-label"><span>Rollout width (G)</span><output data-value="g">18</output></span><input type="range" data-param="g" min="1" max="64" step="1" value="18" aria-label="Rollout width"></label></div>
+  <div class="rl-control"><label><span class="rl-label"><span>Rollout length (T)</span><output data-value="t">2,048 tokens</output></span><input type="range" data-param="t" min="256" max="16384" step="256" value="2048" aria-label="Average rollout length"></label></div>
+  <div class="rl-control"><label><span class="rl-label"><span>Training iterations (S)</span><output data-value="s">5,700</output></span><input type="range" data-param="s" min="100" max="10000" step="100" value="5700" aria-label="Training iterations"></label></div>
+  <hr class="rl-divider">
+  <svg data-diagram viewBox="0 0 620 220" role="img" aria-label="Schematic of prompts, rollout width, rollout length and learning iterations"></svg>
+  <p class="rl-caption">Rollout volume is not equivalent to learning effectiveness. Different allocations of the same token budget can produce different outcomes.</p>
+  <button type="button" data-reset>Reset parameters</button>
+</div>
+<script>
+(() => {
+  // Scoped to this instance, so multiple widgets can coexist.
+  const root = document.currentScript.previousElementSibling;
+  const defaults = { b:4, g:18, t:2048, s:5700 };
+  const inputs = Object.fromEntries([...root.querySelectorAll('[data-param]')].map(el => [el.dataset.param, el]));
+  const fmt = new Intl.NumberFormat('en-US');
+  const svg = root.querySelector('[data-diagram]');
+  function compact(n) {
+    for (const [base, unit] of [[1e12,'T'],[1e9,'B'],[1e6,'M'],[1e3,'K']]) {
+      if (n >= base) return (n/base).toFixed(2)+unit;
+    }
+    return fmt.format(n);
+  }
+  function draw(B,G,T,S) {
+    // Representative glyphs, not one glyph for every actual rollout.
+    const cols = Math.min(7, Math.round(Math.log2(B))-3);
+    const rows = Math.max(1, Math.min(8, Math.ceil(8*Math.log2(G+1)/Math.log2(65))));
+    const len = 7 + 18*Math.log2(T/256)/6;
+    const arrowEnd = 65 + 225*(S-100)/9900;
+    let content = '';
+    for (let i=0; i<cols; i++) {
+      const x=16+i*43, trunk=x+11;
+      content += `<rect x="${x}" y="12" width="22" height="22" rx="5" fill="#94a3b8" opacity=".65"/>`;
+      content += `<path d="M${trunk} 34 V${49+(rows-1)*14}" stroke="#3979c6" stroke-width="1.6" fill="none" opacity=".7"/>`;
+      for (let j=0; j<rows; j++) {
+        const y=49+j*14;
+        content += `<path d="M${trunk} ${y} h7" stroke="#3979c6" fill="none" opacity=".65"/><rect x="${trunk+7}" y="${y-4}" width="${len}" height="8" rx="3" fill="#3979c6" opacity=".75"/>`;
+      }
+    }
+    content += `<path d="M16 188 H${arrowEnd}" stroke="#15966b" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/><path d="M${arrowEnd-8} 181 L${arrowEnd} 188 L${arrowEnd-8} 195" stroke="#15966b" stroke-width="2" fill="none"/>`;
+    content += `<g font-family="system-ui,sans-serif" font-size="15"><text x="340" y="29" fill="currentColor">Prompt coverage (B): ${fmt.format(B)}</text><text x="340" y="65" fill="#3979c6">Exploration width (G): ${G}</text><text x="340" y="101" fill="#3979c6">Exploration length (T): ${fmt.format(T)}</text><text x="340" y="192" fill="#15966b">Learning iterations (S): ${fmt.format(S)}</text></g>`;
+    svg.innerHTML = content;
+  }
+  function update() {
+    const B=2**(Number(inputs.b.value)+4);
+    const G=Number(inputs.g.value), T=Number(inputs.t.value), S=Number(inputs.s.value);
+    const total=S*B*G*T;
+    root.querySelector('[data-total]').textContent=compact(total);
+    root.querySelector('[data-total]').title=fmt.format(total)+' tokens';
+    const values={b:fmt.format(B),g:fmt.format(G),t:fmt.format(T)+' tokens',s:fmt.format(S)};
+    for (const [key,value] of Object.entries(values)) {
+      root.querySelector(`[data-value="${key}"]`).textContent=value;
+      inputs[key].setAttribute('aria-valuetext',value);
+    }
+    draw(B,G,T,S);
+  }
+  Object.values(inputs).forEach(input=>input.addEventListener('input',update));
+  root.querySelector('[data-reset]').addEventListener('click',()=>{
+    for (const [key,value] of Object.entries(defaults)) inputs[key].value=value;
+    update();
+  });
+  update();
+})();
+</script>

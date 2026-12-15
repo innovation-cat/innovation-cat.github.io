@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600"
+     role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Pre-training and mid-training under a fixed budget</title>
+  <desc id="desc">Left, the compute budget limits the product of model size and training tokens.
+    Right, the same pretrained checkpoint starts each run. The amounts of general text, math
+    and code can vary as long as they add up to the token budget.</desc>
+  <style>
+    text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; fill: #172d45; }
+    .heading { font-size: 40px; font-weight: 700; letter-spacing: -.7px; }
+    .label { font-size: 30px; font-weight: 600; }
+    .note { font-size: 27px; fill: #425972; }
+    .math { font: italic 36px Cambria, Georgia, serif; }
+    .blue { fill: #195da5; }
+    .teal { fill: #007568; }
+    .wire { fill: none; stroke: #7288a1; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+    .white { fill: white; }
+    @media (max-width: 580px) {
+      .heading { font-size: 44px; }
+      .label { font-size: 34px; }
+      .note { font-size: 32px; }
+      .math { font-size: 40px; }
+    }
+  </style>
+  <rect x="1" y="1" width="998" height="598" rx="19" fill="#fff" stroke="#dae3ee" stroke-width="2"/>
+  <path d="M500 28V572" stroke="#dae3ee" stroke-width="2"/>
+
+  <text class="heading blue" x="250" y="58">Pre-training</text>
+  <text class="heading teal" x="750" y="58">Mid-training</text>
+  <text class="note" x="250" y="103">Fixed compute budget <tspan font-style="italic">C</tspan></text>
+  <text class="note" x="750" y="103">Fixed token budget <tspan font-style="italic">D</tspan></text>
+
+  <!-- Model size and token count can both vary along a compute budget. -->
+  <g stroke="#3578c7" stroke-width="3">
+    <rect x="83" y="142" width="294" height="91" rx="13" fill="#f4f8ff"/>
+    <rect x="103" y="158" width="294" height="91" rx="13" fill="#e1eeff"/>
+    <rect x="123" y="174" width="294" height="91" rx="13" fill="#cfe4ff"/>
+  </g>
+  <text class="label" x="270" y="230">Model size <tspan font-style="italic">N</tspan></text>
+  <path class="wire" d="M250 281V331 M238 293L250 281 262 293 M238 319L250 331 262 319"/>
+  <g>
+    <rect x="54" y="346" width="122" height="67" rx="9" fill="#91b9ee"/>
+    <rect x="189" y="346" width="122" height="67" rx="9" fill="#78c7b3"/>
+    <rect x="324" y="346" width="122" height="67" rx="9" fill="#efbe72"/>
+  </g>
+  <text class="label" x="250" y="456">Training tokens <tspan font-style="italic">D</tspan></text>
+
+  <!-- One initial model, three sources of additional training tokens. -->
+  <rect x="554" y="148" width="392" height="111" rx="14" fill="#edf3f8" stroke="#71869e" stroke-width="3"/>
+  <text class="label" x="750" y="195">Pretrained checkpoint</text>
+  <text class="note" x="750" y="235">Fixed model size <tspan font-style="italic">N</tspan>₀</text>
+  <path class="wire" d="M750 260V294 M615 332V287Q615 277 625 277H875Q885 277 885 287V353"/>
+  <rect x="554" y="332" width="122" height="81" rx="9" fill="#2768b9"/>
+  <rect x="689" y="294" width="122" height="119" rx="9" fill="#008271"/>
+  <rect x="824" y="353" width="122" height="60" rx="9" fill="#efbe72"/>
+  <text class="math white" x="615" y="385">D₁</text>
+  <text class="math white" x="750" y="366">D₂</text>
+  <text class="math" x="885" y="395">D₃</text>
+  <text class="note" x="615" y="456">General</text>
+  <text class="note" x="750" y="456">Math</text>
+  <text class="note" x="885" y="456">Code</text>
+
+  <rect x="22" y="482" width="456" height="97" rx="13" fill="#eff6ff"/>
+  <rect x="522" y="482" width="456" height="97" rx="13" fill="#eaf8f5"/>
+  <text class="math blue" x="250" y="521">6ND ≤ C</text>
+  <text class="math teal" x="750" y="521">D₁ + D₂ + D₃ = D</text>
+  <text class="note" x="250" y="562">Minimize validation loss</text>
+  <text class="note" x="750" y="562">Maximize the target score</text>
+</svg>

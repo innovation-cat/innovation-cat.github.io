@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinchilla scaling at a fixed compute budget</title>
+<script src="slider-theme.js?v=resource-scaling-1"></script>
+<style>
+:root {
+  color-scheme: var(--theme-scheme, light dark);
+  --paper: var(--theme-surface, #fff);
+  --ink: var(--theme-ink, #1c372f);
+  --body: var(--theme-body, #365148);
+  --muted: var(--theme-muted, #5d716a);
+  --soft: var(--theme-soft, #f0f5f1);
+  --line: var(--theme-line, #d8e2de);
+  --grid: #e4ece8;
+  --rail: #c2d1ce;
+  --choice: #b54d0e;
+  --best: #09705b;
+  --model: #3069b0;
+  --data: #087c76;
+  --pad: clamp(12px, 2.4vw, 22px);
+}
+@supports (color: light-dark(black, white)) {
+  :root {
+    --paper: var(--theme-surface, light-dark(#fff, #1c2631));
+    --ink: var(--theme-ink, light-dark(#1c372f, #ebf4f1));
+    --body: var(--theme-body, light-dark(#365148, #c9dad4));
+    --muted: var(--theme-muted, light-dark(#5d716a, #adbdba));
+    --soft: var(--theme-soft, light-dark(#f0f5f1, #24333d));
+    --line: var(--theme-line, light-dark(#d8e2de, #3c4a56));
+    --grid: light-dark(#e4ece8, #32414e);
+    --rail: light-dark(#c2d1ce, #516370);
+    --choice: light-dark(#b54d0e, #ffb073);
+    --best: light-dark(#09705b, #70d6ba);
+    --model: light-dark(#3069b0, #88bdfb);
+    --data: light-dark(#087c76, #5fc9bc);
+  }
+}
+* { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+body {
+  color: var(--ink);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main {
+  max-width: 960px;
+  margin-inline: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: clip;
+}
+header, .heading, .ends {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+header { padding: 17px var(--pad); }
+h1 { font-size: clamp(19px, 2.6vw, 23px); line-height: 1.25; letter-spacing: -.03em; }
+h2 { font-size: 15px; font-weight: 650; }
+header p { margin-top: 5px; font-size: 13px; color: var(--muted); }
+button {
+  min-width: 126px;
+  padding: 9px 13px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover { background: var(--best); }
+:focus-visible { outline: 2px solid var(--model); outline-offset: 3px; }
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr;
+  align-items: center;
+  gap: 8px clamp(14px, 3.5vw, 34px);
+  background: var(--soft);
+  border-block: 1px solid var(--line);
+  padding: 14px var(--pad);
+}
+.quantity { color: var(--body); font-size: 13px; font-weight: 600; }
+.quantity b { display: block; color: var(--model); font-size: 22px; font-weight: 650; letter-spacing: -.03em; }
+.quantity:last-child { text-align: right; }
+.quantity:last-child b { color: var(--data); }
+.slider { min-width: 0; }
+input[type=range] {
+  display: block;
+  appearance: none;
+  margin: 0;
+  width: 100%;
+  height: 28px;
+  cursor: ew-resize;
+  background: linear-gradient(to right, var(--choice) var(--position), var(--rail) var(--position)) center / 100% 4px no-repeat;
+}
+input::-webkit-slider-thumb {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border: 3px solid var(--choice);
+  border-radius: 50%;
+  background: var(--paper);
+}
+input::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 3px solid var(--choice);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.ends, .axis, .heading .key, footer { color: var(--muted); font-size: 12px; }
+.charts { display: grid; grid-template-columns: 1fr 1fr; margin-block: 17px; }
+section { min-width: 0; padding-inline: var(--pad); }
+section + section { border-left: 1px solid var(--line); }
+.heading { min-height: 32px; margin-bottom: 7px; }
+#penalty { font-size: 17px; font-weight: 650; color: var(--choice); }
+#penalty.minimum { color: var(--best); }
+.key { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+.key::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 2px; background: currentColor; }
+.heading .key::before { width: 18px; height: 2px; background: var(--ink); }
+.plot {
+  display: block;
+  width: 100%;
+  height: 238px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: ew-resize;
+}
+.plot text { font-size: 12px; fill: var(--muted); }
+.plot .note {
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  fill: var(--best);
+  font-weight: 650;
+}
+.plot .selected { fill: var(--choice); }
+.axis { text-align: center; color: var(--body); font-weight: 500; }
+.comparison { margin-inline: var(--pad); }
+table { width: 100%; border-collapse: collapse; text-align: right; color: var(--body); }
+th, td { padding: 10px 5px; border-top: 1px solid var(--grid); white-space: nowrap; }
+thead th { border-color: var(--line); color: var(--muted); font-size: 12px; font-weight: 400; }
+th:first-child { text-align: left; padding-left: 0; }
+tr > :last-child { padding-right: 0; }
+tbody th { font-weight: 600; }
+tbody tr { --mark: var(--choice); }
+#best { --mark: var(--best); }
+tbody .key { color: var(--mark); }
+#chosen .key::before { border-radius: 50%; }
+#best .key::before { transform: rotate(45deg); border-radius: 1px; }
+.terms { width: 34%; text-align: center; }
+.legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 3px 14px; }
+.model::before, .bar .model { background: var(--model); }
+.data::before, .bar .data { background: var(--data); }
+.bar {
+  display: flex;
+  height: 22px;
+  line-height: 22px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--soft);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 600;
+}
+.total { font-size: 15px; font-weight: 650; color: var(--ink); }
+#best .total { color: var(--best); }
+footer {
+  margin-top: 5px;
+  border-top: 1px solid var(--line);
+  padding: 12px var(--pad);
+  background: var(--soft);
+  color: var(--body);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 800px) {
+  .plot { height: 220px; }
+  h2 { font-size: 14px; }
+  .quantity b { font-size: 20px; }
+  .quantity, .ends { font-size: 12px; }
+  table { font-size: 13px; }
+  th, td { padding-inline: 3px; }
+  .terms { width: 30%; }
+  .legend { column-gap: 8px; }
+  .total { font-size: 14px; }
+}
+@media (max-width: 660px) {
+  .controls { grid-template-columns: auto 1fr auto; }
+  .charts { display: block; margin-block: 12px; }
+  section + section { border: 0; border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+  .plot { height: 198px; }
+  table, thead, tbody { display: block; }
+  tr {
+    display: grid;
+    grid-template-columns: 1.18fr 1fr 1fr 1fr 1fr;
+    gap: 6px;
+    align-items: center;
+    padding-block: 9px;
+    border-top: 1px solid var(--line);
+  }
+  th, td { border: 0; padding: 0; }
+  .terms { grid-column: 1 / -1; grid-row: 2; width: auto; }
+  .legend { justify-content: flex-start; gap: 16px; }
+}
+@media (max-width: 480px) {
+  header { padding-block: 13px; gap: 10px; }
+  header p { font-size: 12px; }
+  .controls { grid-template-columns: 1fr 1fr; gap: 4px; padding-block: 10px; }
+  .slider { grid-column: 1 / -1; grid-row: 2; }
+  tr { grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+  thead tr { display: block; }
+  thead th:not(.terms) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .legend { justify-content: center; }
+  tbody th { grid-column: 1 / 3; }
+  td { text-align: right; }
+  td:nth-child(2) { text-align: left; }
+  td:nth-child(3) { text-align: center; }
+  td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: var(--muted); }
+  td.total { grid-row: 1; grid-column: 3; }
+  .total::before { content: "Total loss "; color: var(--muted); font-size: 12px; font-weight: 400; }
+  td.terms { grid-row: 3; }
+}
+@media (pointer: coarse) { button, input[type=range] { min-height: 44px; } }
+@media (forced-colors: active) { input[type=range] { appearance: auto; } }
+</style>
+</head>
+<body>
+<main id="lab">
+  <header>
+    <div>
+      <h1>More parameters or more tokens?</h1>
+      <p>Chinchilla · Fixed compute of 1.2 × 10²² FLOPs</p>
+    </div>
+    <button type="button" id="optimize">Use optimum</button>
+  </header>
+  <div class="controls">
+    <label class="quantity" for="parameters">Parameters N <b id="model-size"></b></label>
+    <div class="slider">
+      <input id="parameters" type="range" min="2.5" max="40" step="0.1" value="19.4" aria-label="Model size in billions of parameters">
+      <div class="ends"><span>More tokens</span><span>Larger model</span></div>
+    </div>
+    <div class="quantity">Training tokens D <b id="token-count"></b></div>
+  </div>
+  <div class="charts">
+    <section>
+      <div class="heading"><h2>Feasible allocations</h2><span class="key">Full budget</span></div>
+      <svg class="plot" id="budget" role="img" aria-label="Token counts at fixed compute"></svg>
+      <p class="axis">Parameters (billions)</p>
+    </section>
+    <section>
+      <div class="heading"><h2>Loss above minimum</h2><span id="penalty"></span></div>
+      <svg class="plot" id="loss" role="img" aria-label="Excess reducible loss at fixed compute"></svg>
+      <p class="axis">Parameters (billions)</p>
+    </section>
+  </div>
+  <div class="comparison">
+    <table aria-label="Selected and optimal Chinchilla allocations" aria-describedby="units">
+      <thead>
+        <tr>
+          <th scope="col">Allocation</th>
+          <th scope="col">Parameters</th>
+          <th scope="col">Tokens</th>
+          <th scope="col" class="terms">
+            <div class="legend"><span class="key model">Model term</span><span class="key data">Data term</span></div>
+          </th>
+          <th scope="col">Relative loss ↓</th>
+          <th scope="col">Total loss ↓</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="chosen">
+          <th scope="row"><span class="key">Your choice</span></th>
+          <td data-label="Parameters"></td>
+          <td data-label="Tokens"></td>
+          <td class="terms"><div class="bar" role="img"><span class="model"></span><span class="data"></span></div></td>
+          <td data-label="Relative loss"></td>
+          <td class="total"></td>
+        </tr>
+        <tr id="best">
+          <th scope="row"><span class="key">Optimum</span></th>
+          <td data-label="Parameters"></td>
+          <td data-label="Tokens"></td>
+          <td class="terms"><div class="bar" role="img"><span class="model"></span><span class="data"></span></div></td>
+          <td data-label="Relative loss"></td>
+          <td class="total"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <footer id="units">The bars and percentages show reducible loss relative to its minimum. Total loss adds 1.69 to the unnormalized model and data terms.</footer>
+  <p class="sr-only" role="status" id="result"></p>
+  <noscript>Enable JavaScript to compare allocations. The predicted minimum loss is 2.126229 at 5.603B parameters and 356.928B tokens.</noscript>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const slider = $('parameters');
+  const minN = Number(slider.min);
+  const maxN = Number(slider.max);
+  const step = Number(slider.step);
+  const billion = 1e9;
+  const C = 1.2e22, E = 1.69, A = 406.4, B = 410.7, p = 0.34, q = 0.28;
+  const product = C / 6;
+
+  // The fitted coefficients use raw parameter and token counts. Only the UI uses billions.
+  function evaluate(N) {
+    const D = product / N;
+    const model = A / N ** p;
+    const data = B / D ** q;
+    return { n: N / billion, d: D / billion, model, data, reducible: model + data, total: E + model + data };
+  }
+  const best = evaluate((p * A / (q * B) * product ** q) ** (1 / (p + q)));
+  const relative = point => point.reducible / best.reducible;
+  const penalty = point => Math.max(0, 100 * (relative(point) - 1));
+  // Use one scale for both stacked bars, including the worst case at either endpoint.
+  const limit = Math.max(relative(evaluate(minN * billion)), relative(evaluate(maxN * billion)));
+  const count = value => Number(value.toFixed(3)) + 'B';
+  const bestTick = Math.round(best.n / step) * step;
+  let previous = slider.value;
+  let choice;
+
+  function fillRow(row, point) {
+    const cells = row.cells;
+    cells[1].textContent = count(point.n);
+    cells[2].textContent = count(point.d);
+    cells[4].textContent = relative(point).toFixed(4);
+    cells[5].textContent = point.total.toFixed(6);
+    const bar = row.querySelector('.bar');
+    const terms = [point.model / best.reducible, point.data / best.reducible];
+    terms.forEach((value, i) => {
+      bar.children[i].style.width = 100 * value / limit + '%';
+      bar.children[i].textContent = value.toFixed(4);
+    });
+    bar.setAttribute('aria-label', `Normalized model term ${terms[0].toFixed(4)}, data term ${terms[1].toFixed(4)}`);
+  }
+
+  const line = (x1, y1, x2, y2, color = 'grid', dash = '') =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--${color})" stroke-dasharray="${dash || 'none'}"/>`;
+  const label = (x, y, text, anchor = 'middle', cls = '') =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${text}</text>`;
+
+  const plots = [
+    { svg: $('budget'), value: point => point.d, unit: 'Tokens (billions)', ceiling: 800, color: 'ink' },
+    { svg: $('loss'), value: penalty, unit: 'Relative penalty on reducible loss', ceiling: 20, color: 'best' }
+  ];
+
+  // The feasible boundary and the loss curve are fixed while the selection moves.
+  function drawPlot(plot) {
+    const { svg, value, unit, ceiling, color } = plot;
+    const isBudget = svg.id === 'budget';
+    const left = 34, right = svg.clientWidth - 16, top = 29, bottom = svg.clientHeight - 26;
+    if (right <= left || bottom <= top) return;
+    const x = n => left + n / maxN * (right - left);
+    const y = v => bottom - v / ceiling * (bottom - top);
+    const bx = x(best.n), by = y(value(best));
+    let chart = label(2, 13, unit, 'start');
+    for (let i = 0; i <= 4; i++) {
+      const n = maxN * i / 4, v = ceiling * i / 4;
+      chart += line(left, y(v), right, y(v), i ? 'grid' : 'rail') +
+        label(left - 7, y(v) + 4, isBudget ? v : v + '%', 'end') +
+        line(x(n), top, x(n), bottom, i ? 'grid' : 'rail') +
+        label(x(n), bottom + 19, n);
+    }
+    // Sample more densely near the steep left edge and include the exact minimum.
+    const samples = Array.from({ length: 181 }, (_, i) => minN + (maxN - minN) * (i / 180) ** 1.6);
+    samples.push(best.n);
+    samples.sort((a, b) => a - b);
+    const curve = samples.map((n, i) =>
+      (i ? 'L' : 'M') + x(n).toFixed(2) + ' ' + y(value(evaluate(n * billion))).toFixed(2)
+    ).join('');
+    const close = isBudget ? `H${left}V${top}` : `H${x(minN)}`;
+    chart += `<path d="${curve}V${bottom}${close}Z" fill="var(--best)" opacity=".07"/>
+      <path d="${curve}" fill="none" stroke="var(--${color})" stroke-width="2.5" stroke-linejoin="round"/>`;
+    if (isBudget) {
+      chart += label(x(27), y(635), 'Over budget');
+    } else {
+      chart += label(bx, top + 13, 'Best', 'middle', 'note');
+    }
+    chart += line(bx, isBudget ? by : top + 20, bx, bottom, 'best', '4 4');
+    const diamond = `<rect x="${bx - 6.5}" y="${by - 6.5}" width="13" height="13" rx="1.5"
+      transform="rotate(45 ${bx} ${by})" fill="var(--best)" stroke="var(--paper)" stroke-width="1.8"/>`;
+    svg.innerHTML = chart + '<g class="guides"></g>' + diamond + '<g class="marker"></g>';
+    plot.toBillions = (px, py) => {
+      // Keep the optimum selectable even when its position falls between screen pixels.
+      if (Math.hypot(px - bx, py - by) <= 5) return best.n;
+      return (px - left) * maxN / (right - left);
+    };
+    plot.show = point => {
+      const px = x(point.n), py = y(value(point));
+      const optimum = point === best;
+      const guides = svg.querySelector('.guides');
+      let lines = '';
+      if (!optimum) {
+        lines = line(px, py, px, bottom, 'choice', '4 3');
+        if (isBudget) lines += line(left, py, px, py, 'choice', '4 3');
+      }
+      if (isBudget && right - left > 232) {
+        lines += label(left + 7, y(150), 'Feasible', 'start', 'note');
+      }
+      guides.innerHTML = lines;
+      let mark = optimum
+        ? `<circle cx="${px}" cy="${py}" r="10" fill="none" stroke="var(--choice)" stroke-width="2"/>`
+        : `<circle cx="${px}" cy="${py}" r="6" fill="var(--choice)" stroke="var(--paper)" stroke-width="2"/>`;
+      if (!optimum) {
+        const flip = px > right - 60;
+        const text = count(isBudget ? point.d : point.n);
+        const dx = flip ? -10 : isBudget || px < left + 22 ? 10 : 0;
+        const dy = py < top + 18 ? (flip ? -6 : 22) : -13;
+        mark += label(px + dx, py + dy, text, dx < 0 ? 'end' : dx > 0 ? 'start' : 'middle', 'note selected');
+      }
+      svg.querySelector('.marker').innerHTML = mark;
+    };
+    plot.show(choice);
+  }
+
+  function update() {
+    const n = slider.valueAsNumber;
+    // The nearest 0.1B slider tick selects the analytical optimum at full precision.
+    choice = Math.abs(n - bestTick) < step / 2 ? best : evaluate(n * billion);
+    const optimum = choice === best;
+    if (!optimum) previous = slider.value;
+    const excess = penalty(choice);
+    const pct = excess > 0 && excess < 0.005 ? '<0.01%' : excess.toFixed(2) + '%';
+    const allocation = `${count(choice.n)} parameters and ${count(choice.d)} training tokens`;
+    slider.style.setProperty('--position', 100 * (n - minN) / (maxN - minN) + '%');
+    slider.setAttribute('aria-valuetext', allocation);
+    $('model-size').textContent = count(choice.n);
+    $('token-count').textContent = count(choice.d);
+    $('optimize').textContent = optimum ? 'Restore choice' : 'Use optimum';
+    $('penalty').textContent = optimum ? 'Minimum' : pct.startsWith('<') ? pct : '+' + pct;
+    $('penalty').classList.toggle('minimum', optimum);
+    const summary = optimum ? 'Minimum reducible loss.' : `Reducible loss is ${pct} above the minimum.`;
+    $('budget').setAttribute('aria-label', `${allocation} at fixed compute. Optimum at ${count(best.n)} parameters and ${count(best.d)} tokens.`);
+    $('loss').setAttribute('aria-label', `${summary} The minimum occurs at ${count(best.n)} parameters.`);
+    $('result').textContent = `${summary} Predicted total loss is ${choice.total.toFixed(6)}.`;
+    fillRow($('chosen'), choice);
+    for (const plot of plots) plot.show?.(choice);
+  }
+
+  function enableDrag(plot) {
+    const { svg } = plot;
+    let drag = null;
+    function select(event) {
+      if (!plot.toBillions) return;
+      const bounds = svg.getBoundingClientRect();
+      const n = plot.toBillions(event.clientX - bounds.left, event.clientY - bounds.top);
+      const tick = Math.max(minN, Math.min(maxN, Math.round(n / step) * step));
+      slider.valueAsNumber = tick;
+      update();
+    }
+    svg.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || !event.isPrimary) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, pending: event.pointerType === 'touch' };
+      svg.setPointerCapture(event.pointerId);
+      if (!drag.pending) select(event);
+    });
+    svg.addEventListener('pointermove', event => {
+      if (event.pointerId !== drag?.id) return;
+      if (drag.pending) {
+        const dx = Math.abs(event.clientX - drag.x), dy = Math.abs(event.clientY - drag.y);
+        if (dy > 6 && dy > dx) { drag = null; return; }
+        if (dx < 5) return;
+        drag.pending = false;
+      }
+      select(event);
+    });
+    svg.addEventListener('pointerup', event => {
+      if (event.pointerId === drag?.id) select(event);
+    });
+    svg.addEventListener('lostpointercapture', () => { drag = null; });
+  }
+
+  slider.addEventListener('input', update);
+  $('optimize').addEventListener('click', () => {
+    slider.value = choice === best ? previous : bestTick;
+    update();
+  });
+  fillRow($('best'), best);
+  update();
+  for (const plot of plots) {
+    enableDrag(plot);
+    new ResizeObserver(() => drawPlot(plot)).observe(plot.svg);
+  }
+  const frame = window.frameElement;
+  if (frame) {
+    new ResizeObserver(() => {
+      frame.style.height = Math.ceil($('lab').getBoundingClientRect().height) + 'px';
+    }).observe($('lab'));
+  }
+})();
+</script>
+</body>
+</html>
