@@ -122,8 +122,25 @@
   flex-direction: column;
 }
 
-/* Opening the mobile panel must not move the current paragraph or scroll target. */
 @media (width < 1000px) {
+  /* MathJax previews and long inline equations can widen the mobile viewport
+     before or after typesetting, throwing off the sticky bar and anchor offsets. */
+  #main[data-reading-sidebar] .page__content :is(.MathJax_CHTML, .MJXp-math):not(.MJXc-display *) {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+  }
+
+  /* Plain tables and MathJax's full-width table cells can exceed the column. */
+  #main[data-reading-sidebar] .page__content > table:not([class]),
+  #main[data-reading-sidebar] .page__content p:has(> .MathJax_CHTML.mjx-full-width) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Opening the panel must not move the current paragraph or scroll target. */
   .reading-sidebar__panel {
     position: absolute;
     inset: 100% 0 auto;
