@@ -214,6 +214,8 @@ defaults:
     values:
       layout: single
       author_profile: true
+      reading_sidebar: true
+      reading_sidebar_depth: 3
       read_time: true
       comments: true
       share: true

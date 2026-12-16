@@ -12,7 +12,12 @@
 <script src="{{ '/assets/js/theme-switcher.js' | relative_url }}?v=1"></script>
 <link rel="stylesheet" href="{{ '/assets/css/themes.css' | relative_url }}?v=1">
 <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css"/>
-<link rel="stylesheet" href="{{ '/assets/css/custom-toc.css' | relative_url }}">
+{% if page.collection == 'posts' and page.reading_sidebar != false %}
+  <link rel="stylesheet" href="{{ '/assets/css/reading-sidebar.css' | relative_url }}">
+  <script src="{{ '/assets/js/reading-sidebar.js' | relative_url }}" data-depth="{{ page.reading_sidebar_depth | default: 3 }}" defer></script>
+{% else %}
+  <link rel="stylesheet" href="{{ '/assets/css/custom-toc.css' | relative_url }}">
+{% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/custom-qa.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/custom-highlight.css' | relative_url }}">
 

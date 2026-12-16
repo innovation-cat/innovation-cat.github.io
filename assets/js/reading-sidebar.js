@@ -1,19 +1,70 @@
 (function () {
   "use strict";
 
-  const overview = document.getElementById("scaling-contents");
-  const main = overview?.closest("#main");
-  const nav = overview?.querySelector("nav")?.cloneNode(true);
+  const main = document.getElementById("main");
+  const content = main?.querySelector(":scope > .page .page__content");
   const author = main?.querySelector(":scope > .sidebar");
-  if (!main || !nav || !author || typeof HTMLElement.prototype.showPopover !== "function") return;
+  if (!content || !author || main.hasAttribute("data-reading-sidebar") ||
+      typeof HTMLElement.prototype.showPopover !== "function") return;
 
-  // Limit the sidebar copy to three levels so deeper headings keep their parent active.
-  nav.querySelectorAll("ul ul ul ul").forEach((list) => list.remove());
+  const depth = Number(document.currentScript.dataset.depth);
+  const maxDepth = Number.isInteger(depth) && depth > 0 ? depth : 3;
+  const nav = document.createElement("nav");
+  const entries = [];
 
-  const entries = Array.from(nav.querySelectorAll("a[href^='#']"), (link) => ({
-    link,
-    heading: document.getElementById(link.hash.slice(1))
-  })).filter(({ heading }) => heading);
+  // Tags select headings only. Authors can use the same tag at every depth.
+  const headings = Array.from(content.querySelectorAll("h1, h2, h3, h4, h5, h6"))
+    .filter(heading => !heading.closest("[data-toc-ignore], [hidden], nav, aside, pre, code"))
+    .map(heading => ({ heading, title: heading.textContent.replace(/\s+/g, " ").trim() }))
+    .filter(item => item.title);
+  const isPart = title => /^part\s+(?:[ivxlcdm]+|\d+)\b/i.test(title);
+  const hasParts = headings.some(({ title }) => isPart(title));
+
+  function levelFor(heading, title) {
+    const override = Number(heading.dataset.tocLevel);
+    if (Number.isInteger(override) && override > 0) return override;
+    if (isPart(title)) return 1;
+    // Some older posts have stale section IDs. Prefer the visible number.
+    const number = title.match(/^(\d+(?:\.\d+)*)(?=[.)\s:—–-]|$)/) ||
+      heading.id.match(/^section(\d+(?:\.\d+)*)$/i);
+    if (number) return number[1].split(".").length + (hasParts ? 1 : 0);
+    if (/^sectionPart(?:[ivxlcdm]+|\d+)$/i.test(heading.id) ||
+        /^(?:references?|appendix|appendices|bibliography)\b/i.test(title)) return 1;
+    return 0;
+  }
+
+  // Keep the first target of every existing fragment, including dotted IDs.
+  // Use the previous floating TOC's positional convention for missing/duplicate IDs.
+  function ensureAnchor(heading, index) {
+    if (heading.id && document.getElementById(heading.id) === heading) return;
+    let id = "article-section-" + (index + 1);
+    while (document.getElementById(id)) id += "-nav";
+    heading.id = id;
+  }
+
+  // Attach each entry to its nearest shallower predecessor, even across gaps.
+  const parents = [{ level: 0, container: nav }];
+  headings.forEach(({ heading, title }, index) => {
+    const level = levelFor(heading, title);
+    if (!level) return;
+    ensureAnchor(heading, index);
+    if (level > maxDepth) return;
+    while (parents[parents.length - 1].level >= level) parents.pop();
+    const parent = parents[parents.length - 1];
+    if (!parent.list) {
+      parent.list = document.createElement("ul");
+      parent.container.append(parent.list);
+    }
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = "#" + encodeURIComponent(heading.id);
+    link.textContent = heading.dataset.tocTitle?.trim() || title;
+    item.append(link);
+    parent.list.append(item);
+    parents.push({ level, container: item });
+    entries.push({ link, heading });
+  });
+  if (!entries.length) return;
 
   const rail = document.createElement("aside");
   rail.className = "reading-sidebar";
@@ -110,11 +161,16 @@
       if (profile.matches(":popover-open")) placeProfile();
       if (panel.hidden) return;
       const readingLine = desktop.matches ? 72 : 108;
-      let next = entries[0]?.link;
-      for (const entry of entries) {
-        if (entry.heading.getBoundingClientRect().top > readingLine) break;
-        next = entry.link;
+      // The visible headings are in document order. Skip hidden levels and
+      // keep their nearest visible ancestor active throughout the section.
+      let low = 0;
+      let high = entries.length;
+      while (low + 1 < high) {
+        const mid = Math.floor((low + high) / 2);
+        if (entries[mid].heading.getBoundingClientRect().top <= readingLine) low = mid;
+        else high = mid;
       }
+      const next = entries[low].link;
       if (active !== next) {
         active?.removeAttribute("aria-current");
         next?.setAttribute("aria-current", "location");
@@ -152,7 +208,24 @@
   desktop.addEventListener("change", () => setOpen(desktop.matches && desktopOpen));
   window.addEventListener("scroll", scheduleUpdate, { passive: true });
   window.addEventListener("resize", scheduleUpdate);
-  if (masthead && window.ResizeObserver) new ResizeObserver(scheduleUpdate).observe(masthead);
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(scheduleUpdate);
+    observer.observe(content);
+    if (masthead) observer.observe(masthead);
+  }
+
+  // Lazy embeds can resize above the target during a long smooth scroll.
+  // Realign only if we reached the original destination without interruption.
+  let jump;
+  window.addEventListener("scrollend", () => {
+    const pending = jump;
+    jump = null;
+    if (!pending || location.hash !== pending.link.hash ||
+        Math.abs(window.scrollY - pending.destination) > 1) return;
+    if (Math.abs(pending.heading.getBoundingClientRect().top - pending.margin) > 1) {
+      pending.heading.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  });
 
   nav.addEventListener("click", function (event) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -165,7 +238,11 @@
     if (location.hash !== link.hash) history.pushState(null, "", link.hash);
     entry.heading.tabIndex = -1;
     entry.heading.focus({ preventScroll: true });
-    entry.heading.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
+    const smooth = !reducedMotion.matches && "onscrollend" in window;
+    const margin = parseFloat(getComputedStyle(entry.heading).scrollMarginTop);
+    const destination = entry.heading.getBoundingClientRect().top + window.scrollY - margin;
+    jump = smooth ? { ...entry, destination, margin } : null;
+    entry.heading.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "instant" });
     scheduleUpdate();
   }, true);
 
