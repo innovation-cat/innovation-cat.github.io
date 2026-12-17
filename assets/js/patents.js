@@ -114,65 +114,6 @@
   });
   window.addEventListener("popstate", function () { readLocation(); render(); });
 
-  var navigation = document.getElementById("site-nav");
-  var menuToggle = navigation && navigation.querySelector("button");
-  if (menuToggle) {
-    var visibleLinks = navigation.querySelector(".visible-links");
-    var hiddenLinks = navigation.querySelector(".hidden-links");
-    var navigationItems = Array.from(visibleLinks.children).concat(Array.from(hiddenLinks.children));
-    var brandLink = navigationItems[0].querySelector("a");
-
-    // Keep this page's legacy priority navigation stable across phone/desktop
-    // resizes without changing the shared navigation or another page's scripts.
-    function layoutPatentNavigation() {
-      var expanded = menuToggle.classList.contains("close");
-      navigationItems.forEach(function (item) { visibleLinks.appendChild(item); });
-      menuToggle.classList.add("hidden");
-      hiddenLinks.classList.add("hidden");
-      brandLink.style.maxWidth = "";
-
-      var available = navigation.getBoundingClientRect().width;
-      if (available > 0 && visibleLinks.getBoundingClientRect().width > available) {
-        menuToggle.classList.remove("hidden");
-        available = Math.max(1, available - menuToggle.getBoundingClientRect().width - 16);
-        brandLink.style.maxWidth = available + "px";
-        while (visibleLinks.children.length > 1 && visibleLinks.getBoundingClientRect().width > available) {
-          hiddenLinks.insertBefore(visibleLinks.lastElementChild, hiddenLinks.firstChild);
-        }
-      }
-
-      var hasHiddenLinks = hiddenLinks.children.length > 0;
-      menuToggle.classList.toggle("hidden", !hasHiddenLinks);
-      menuToggle.classList.toggle("close", expanded && hasHiddenLinks);
-      hiddenLinks.classList.toggle("hidden", !expanded || !hasHiddenLinks);
-      menuToggle.setAttribute("count", String(hiddenLinks.children.length));
-      menuToggle.setAttribute("aria-expanded", String(expanded && hasHiddenLinks));
-    }
-
-    menuToggle.setAttribute("type", "button");
-    menuToggle.setAttribute("aria-label", "Toggle navigation");
-    hiddenLinks.id = "patents-site-menu";
-    menuToggle.setAttribute("aria-controls", hiddenLinks.id);
-    navigation.querySelectorAll("a").forEach(function (link) {
-      if (new URL(link.href, window.location.href).pathname === window.location.pathname) link.setAttribute("aria-current", "page");
-    });
-    if (typeof window.updateNav === "function") window.updateNav = layoutPatentNavigation;
-    window.addEventListener("resize", layoutPatentNavigation);
-    layoutPatentNavigation();
-    if (document.fonts) document.fonts.ready.then(layoutPatentNavigation);
-    menuToggle.addEventListener("click", function () {
-      menuToggle.setAttribute("aria-expanded", String(menuToggle.classList.contains("close")));
-    });
-    navigation.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && menuToggle.classList.contains("close")) {
-        menuToggle.classList.remove("close");
-        hiddenLinks.classList.add("hidden");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.focus();
-      }
-    });
-  }
-
   readLocation();
   render();
   root.querySelectorAll("[data-pt-controls]").forEach(function (control) { control.hidden = false; });

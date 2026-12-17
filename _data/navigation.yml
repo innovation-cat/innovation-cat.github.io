@@ -1,15 +1,17 @@
-# main links links
 main:
   - title: "Blog Posts"
-    url: /year-archive/  
-    
+    url: /year-archive/
+    icon: article
+    collection: posts
+
   - title: "Publications"
     url: /publications/
-    
-  - title: "Books"
-    url: /books/  
-    
-  - title: "Patents"
-    url: /patents/      
+    icon: graduation-cap
 
-        
+  - title: "Books"
+    url: /books/
+    icon: open-book
+
+  - title: "Patents"
+    url: /patents/
+    icon: lightbulb

@@ -12,17 +12,6 @@ body:has(#patents-page) {
   color: var(--pt-ink);
 }
 
-body:has(#patents-page) .masthead { background: var(--pt-paper); border-bottom: 1px solid var(--pt-line); animation: none; }
-body:has(#patents-page) .masthead__inner-wrap { max-width: 1200px; padding: 19px 26px; }
-body:has(#patents-page) .greedy-nav { background: transparent; }
-body:has(#patents-page) .greedy-nav a { color: var(--theme-body); font-size: 15px; }
-body:has(#patents-page) .greedy-nav .visible-links li:first-child a { color: var(--pt-ink); font-size: 17px; letter-spacing: -.4px; }
-body:has(#patents-page) .masthead__menu-item--lg { padding-right: 24px; }
-body:has(#patents-page) .greedy-nav button { background: var(--pt-green); }
-body:has(#patents-page) .greedy-nav a[href$="/patents/"] { color: var(--pt-ink); font-weight: 600; }
-body:has(#patents-page) .greedy-nav .visible-links a[href$="/patents/"]::before { height: 2px; background: var(--pt-green); transform: scaleX(1); }
-body:has(#patents-page) .greedy-nav button:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 4px; }
-
 #main:has(#patents-page) { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 26px; animation: none; }
 #patents-page { min-width: 0; color: var(--pt-ink); color-scheme: var(--theme-scheme); font: 400 15px/1.65 var(--theme-font-body); text-align: left; }
 #patents-page *, #patents-page *::before, #patents-page *::after { box-sizing: border-box; }
@@ -113,10 +102,6 @@ body:has(#patents-page) .greedy-nav button:focus-visible { outline: 2px solid va
 }
 
 @media (max-width: 620px) {
-  body:has(#patents-page) .masthead__inner-wrap { padding: 14px 20px; }
-  body:has(#patents-page) .greedy-nav { min-width: 0; min-height: 44px; }
-  body:has(#patents-page) .greedy-nav .visible-links li:first-child a { max-width: calc(100vw - 144px); margin-right: 0; font-size: 14px; line-height: 1.35; white-space: normal; }
-  body:has(#patents-page) .masthead__menu-item--lg { padding-right: 0; }
   #main:has(#patents-page) { padding: 0 20px; }
   #patents-page .pt-intro { padding: 29px 0 25px; }
   #patents-page .pt-intro-text { font-size: 17px; }

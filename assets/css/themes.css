@@ -123,21 +123,6 @@ html { background: var(--theme-page); color-scheme: var(--theme-scheme); }
 html body { background: var(--theme-page); color: var(--theme-body); font-family: var(--theme-font-body); }
 ::selection { background: var(--theme-accent); color: var(--theme-on-accent); }
 
-/* The appearance control is outside #site-nav so the existing priority-menu
-   script never moves its buttons into the collapsed navigation. */
-.masthead .masthead__menu { display: flex; align-items: center; gap: 22px; }
-.masthead #site-nav { flex: 1; min-width: 0; }
-.masthead { background: var(--theme-page); border-color: var(--theme-line); }
-.masthead .greedy-nav { background: transparent; }
-.masthead .greedy-nav a { color: var(--theme-body); }
-.masthead .greedy-nav a:hover { color: var(--theme-accent); }
-.masthead .greedy-nav button { background: var(--theme-accent); color: var(--theme-on-accent); }
-.masthead .navicon, .masthead .navicon::before, .masthead .navicon::after { background: var(--theme-on-accent); }
-.masthead .greedy-nav .visible-links a::before { background: var(--theme-accent); }
-.masthead .greedy-nav .hidden-links { background: var(--theme-surface); border-color: var(--theme-line); }
-.masthead .greedy-nav .hidden-links::before { border-color: var(--theme-line) transparent; }
-.masthead .greedy-nav .hidden-links::after { border-color: var(--theme-surface) transparent; }
-.masthead .greedy-nav .hidden-links a:hover { background: var(--theme-soft); }
 body:has(.appearance__panel:not([hidden])) .masthead { z-index: 100; }
 
 .appearance { position: relative; flex: 0 0 auto; color: var(--theme-ink); font: 400 14px/1.5 var(--theme-font-body); text-align: left; }
@@ -220,15 +205,11 @@ html .page__content .flash-table :is(.definition, .math) { color: var(--theme-bo
 html .page__content .flash-table .symbol { color: var(--theme-code-number); }
 html .page__content .flash-table .highlight { background: var(--theme-soft); color: var(--theme-ink); }
 
-@media (max-width: 900px) {
-  .masthead .masthead__menu { gap: 14px; }
+@media (max-width: 999px) {
   .appearance__trigger-label, .appearance__trigger .appearance__dot { display: none; }
-  .appearance .appearance__trigger { width: 42px; min-height: 42px; padding: 9px; }
+  .appearance .appearance__trigger { width: 44px; min-height: 44px; padding: 9px; }
 }
 @media (max-width: 620px) {
-  .masthead .masthead__menu { gap: 12px; }
-  body .masthead #site-nav .visible-links li:first-child a { max-width: calc(100vw - 180px); margin-right: 0; font-size: 14px; line-height: 1.35; white-space: normal; }
-  body .masthead #site-nav .masthead__menu-item--lg { padding-right: 0; }
   .appearance__panel { position: fixed; top: 83px; right: 12px; width: 440px; max-width: calc(100% - 24px); max-height: calc(100vh - 99px); max-height: calc(100dvh - 99px); padding: 18px; border-radius: 13px; }
   .appearance__modes button { min-height: 44px; }
   .appearance__themes { gap: 9px; }
