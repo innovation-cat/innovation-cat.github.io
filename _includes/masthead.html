@@ -1,24 +1,27 @@
-{% include base_path %}
-
 <div class="masthead">
   <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button type="button" aria-label="Toggle navigation"><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
-          {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-              {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}"{% if page.books_page or page.publications_page %}{% if page.url == link.url %} aria-current="page"{% endif %}{% endif %}>{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-      {% include theme-switcher.html %}
-    </div>
+    <a class="masthead__brand" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{{ site.title | escape }}</a>
+    <nav id="site-nav" class="masthead__links" aria-label="Main navigation">
+      {% for link in site.data.navigation.main %}
+        <a href="{{ link.url | relative_url | escape }}"{% if page.url == link.url %} aria-current="page"{% elsif link.collection and page.collection == link.collection %} aria-current="location"{% endif %}>
+          {% if link.icon %}
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              {% case link.icon %}
+                {% when 'article' %}
+                  <rect x="4" y="3" width="16" height="18" rx="2.2"/><path d="M8 8h8M8 12h8M8 16h5"/>
+                {% when 'graduation-cap' %}
+                  <path d="m2 9 10-5 10 5-10 5zM5 11v6q7 5 14 0v-6M22 9v7"/>
+                {% when 'open-book' %}
+                  <path d="M12 6v14c-3-2-6-2-10-1V5c4-1 7-1 10 1 3-2 6-2 10-1v14c-4-1-7-1-10 1"/>
+                {% when 'lightbulb' %}
+                  <path d="M9 17c0-3.5-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5.5-4 9zM10 21h4M12 17v-5l-2-2m2 2 2-2"/>
+              {% endcase %}
+            </svg>
+          {% endif %}
+          {{ link.title | escape }}
+        </a>
+      {% endfor %}
+    </nav>
+    {% include theme-switcher.html %}
   </div>
 </div>

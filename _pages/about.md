@@ -12,13 +12,6 @@ redirect_from:
      existing site images or inline media, keeping the repository edit in this file. -->
 <style>
 body:has(#about-home) { padding-bottom: 0; background: var(--theme-page); color: var(--theme-ink); }
-body:has(#about-home) .masthead { background: var(--theme-page); border-bottom: 1px solid var(--theme-line); }
-body:has(#about-home) .masthead__inner-wrap { max-width: 1200px; padding: 19px 26px; }
-body:has(#about-home) .greedy-nav { background: transparent; }
-body:has(#about-home) .greedy-nav a { color: var(--theme-body); font-size: 15px; }
-body:has(#about-home) .greedy-nav .visible-links li:first-child a { color: var(--theme-ink); font-size: 17px; letter-spacing: -.4px; }
-body:has(#about-home) .masthead__menu-item--lg { padding-right: 24px; }
-body:has(#about-home) .greedy-nav button { background: var(--theme-accent); }
 body:has(#about-home) .page__footer { display: none; }
 #main:has(#about-home) { max-width: 1200px; margin: 0 auto; padding: 0 26px; animation: none; }
 #main:has(#about-home) > .sidebar { display: none; }
@@ -157,9 +150,6 @@ body:has(#about-home) .page__footer { display: none; }
   #about-home .ah-research-grid { grid-template-columns: 1fr; gap: 23px; }
 }
 @media (max-width: 600px) {
-  body:has(#about-home) .masthead__inner-wrap { padding: 14px 20px; }
-  body:has(#about-home) .greedy-nav .visible-links li:first-child a { margin-right: 0; font-size: 14px; }
-  body:has(#about-home) .masthead__menu-item--lg { padding-right: 0; }
   #main:has(#about-home) { padding: 0 20px; }
   #about-home .ah-hero { grid-template-columns: 1fr; gap: 25px; padding: 32px 0 27px; }
   #about-home .ah-hero-copy { order: 1; }
@@ -202,9 +192,6 @@ body:has(#about-home) .page__footer { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   #about-home *, #about-home *::before, #about-home *::after { animation: none !important; transition: none !important; }
-}
-@media (max-width: 360px) {
-  body:has(#about-home) .greedy-nav .visible-links li:first-child a { font-size: 12px; }
 }
 </style>
 
@@ -415,26 +402,6 @@ body:has(#about-home) .page__footer { display: none; }
   canvas.addEventListener('pointerup', function (event) {
     if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
   });
-}());
-</script>
-
-<script>
-(function () {
-  'use strict';
-  /* The retained theme restores only one navigation item per resize.
-     Finish its layout routine on this page after the width settles. */
-  function fitAboutNavigation() {
-    var nav = document.getElementById('site-nav');
-    var hiddenLinks = nav && nav.querySelector('.hidden-links');
-    if (!hiddenLinks || typeof window.updateNav !== 'function') return;
-    for (var attempt = 0; attempt < 6; attempt += 1) {
-      var before = hiddenLinks.children.length;
-      window.updateNav();
-      if (hiddenLinks.children.length === before) break;
-    }
-  }
-  window.addEventListener('load', fitAboutNavigation);
-  window.addEventListener('resize', function () { window.requestAnimationFrame(fitAboutNavigation); });
 }());
 </script>
 

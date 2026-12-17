@@ -232,53 +232,6 @@
 
   window.addEventListener("popstate", function () { readLocation(); render(); });
 
-  var activeLink = document.querySelector('.masthead a[href$="/year-archive/"]');
-  if (activeLink) activeLink.setAttribute("aria-current", "page");
-  var menuToggle = document.querySelector("#site-nav > button");
-  if (menuToggle) {
-    var navigation = document.getElementById("site-nav");
-    var visibleLinks = navigation.querySelector(".visible-links");
-    var hiddenLinks = navigation.querySelector(".hidden-links");
-    var navigationItems = Array.from(visibleLinks.children).concat(Array.from(hiddenLinks.children));
-    var brandLink = navigationItems[0] && navigationItems[0].querySelector("a");
-
-    // Adapt the shared priority menu on this page only. The legacy recursive
-    // algorithm can hide the brand or recurse while a viewport is resizing.
-    function layoutBlogNavigation() {
-      var expanded = menuToggle.classList.contains("close");
-      navigationItems.forEach(function (item) { visibleLinks.appendChild(item); });
-      menuToggle.classList.add("hidden");
-      hiddenLinks.classList.add("hidden");
-      if (brandLink) brandLink.style.maxWidth = "";
-
-      var available = navigation.getBoundingClientRect().width;
-      if (available > 0 && visibleLinks.getBoundingClientRect().width > available) {
-        menuToggle.classList.remove("hidden");
-        available = Math.max(1, available - menuToggle.getBoundingClientRect().width - 16);
-        if (brandLink) brandLink.style.maxWidth = available + "px";
-        while (visibleLinks.children.length > 1 && visibleLinks.getBoundingClientRect().width > available) {
-          hiddenLinks.insertBefore(visibleLinks.lastElementChild, hiddenLinks.firstChild);
-        }
-      }
-
-      var hasHiddenLinks = hiddenLinks.children.length > 0;
-      menuToggle.classList.toggle("hidden", !hasHiddenLinks);
-      menuToggle.classList.toggle("close", expanded && hasHiddenLinks);
-      hiddenLinks.classList.toggle("hidden", !expanded || !hasHiddenLinks);
-      menuToggle.setAttribute("count", String(hiddenLinks.children.length));
-      menuToggle.setAttribute("aria-expanded", String(expanded && hasHiddenLinks));
-    }
-
-    if (typeof window.updateNav === "function") window.updateNav = layoutBlogNavigation;
-    window.addEventListener("resize", layoutBlogNavigation);
-    layoutBlogNavigation();
-    menuToggle.setAttribute("aria-label", "Toggle navigation");
-    menuToggle.setAttribute("aria-expanded", String(menuToggle.classList.contains("close")));
-    menuToggle.addEventListener("click", function () {
-      menuToggle.setAttribute("aria-expanded", String(menuToggle.classList.contains("close")));
-    });
-  }
-
   readLocation();
   controls.hidden = false;
   render();

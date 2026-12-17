@@ -12,16 +12,6 @@ body:has(#books-page) {
   color: var(--books-ink);
 }
 
-body:has(#books-page) .masthead { background: var(--books-paper); border-bottom: 1px solid var(--books-line); animation: none; }
-body:has(#books-page) .masthead__inner-wrap { max-width: 1200px; padding: 19px 26px; }
-body:has(#books-page) .greedy-nav { background: transparent; }
-body:has(#books-page) .greedy-nav a { color: var(--theme-body); font-size: 15px; }
-body:has(#books-page) .greedy-nav .visible-links li:first-child a { color: var(--books-ink); font-size: 17px; letter-spacing: -.4px; }
-body:has(#books-page) .masthead__menu-item--lg { padding-right: 24px; }
-body:has(#books-page) .greedy-nav button { background: var(--books-green); }
-body:has(#books-page) .greedy-nav a[aria-current="page"] { color: var(--books-ink); }
-body:has(#books-page) .greedy-nav .visible-links a[aria-current="page"]::before { height: 2px; background: var(--books-green); transform: scaleX(1); }
-body:has(#books-page) .greedy-nav button:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 4px; }
 body:has(#books-page) .page__footer { display: none; }
 
 #main:has(#books-page) { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 26px; animation: none; }
@@ -77,10 +67,6 @@ body:has(#books-page) .page__footer { display: none; }
 }
 
 @media (max-width: 620px) {
-  body:has(#books-page) .masthead__inner-wrap { padding: 14px 20px; }
-  body:has(#books-page) .greedy-nav { min-height: 44px; }
-  body:has(#books-page) .greedy-nav .visible-links li:first-child a { max-width: calc(100vw - 144px); margin-right: 0; font-size: 14px; line-height: 1.35; white-space: normal; }
-  body:has(#books-page) .masthead__menu-item--lg { padding-right: 0; }
   #main:has(#books-page) { padding: 0 20px; }
   #books-page .books-intro { display: block; padding: 30px 0 25px; }
   #books-page .books-intro-text { font-size: 17px; }

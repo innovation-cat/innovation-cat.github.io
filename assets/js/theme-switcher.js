@@ -61,16 +61,9 @@
     trigger = container.querySelector('[data-theme-toggle]');
     trigger.hidden = false;
     apply();
-    // Revealing the trigger changes the space available to the priority menu.
-    window.dispatchEvent(new Event('resize'));
 
     trigger.addEventListener('click', function () {
       if (!panel.hidden) { close(false); return; }
-      // The appearance panel and the priority navigation are separate controls.
-      var navigation = document.querySelector('#site-nav .hidden-links');
-      if (navigation) navigation.classList.add('hidden');
-      var navigationToggle = document.querySelector('#site-nav > button');
-      if (navigationToggle) navigationToggle.classList.remove('close');
       panel.hidden = false;
       panel.scrollTop = 0;
       trigger.setAttribute('aria-expanded', 'true');

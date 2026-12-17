@@ -12,23 +12,6 @@ body:has(#blog-archive) {
   color: var(--blog-ink);
 }
 
-body:has(#blog-archive) .masthead {
-  background: var(--blog-paper);
-  border-bottom: 1px solid var(--blog-line);
-  animation: none;
-}
-body:has(#blog-archive) .masthead__inner-wrap { max-width: 1200px; padding: 19px 26px; }
-body:has(#blog-archive) .greedy-nav { background: transparent; }
-body:has(#blog-archive) .greedy-nav a { color: var(--theme-body); font-size: 15px; }
-body:has(#blog-archive) .greedy-nav .visible-links li:first-child a { color: var(--blog-ink); font-size: 17px; letter-spacing: -.4px; }
-body:has(#blog-archive) .masthead__menu-item--lg { padding-right: 24px; }
-body:has(#blog-archive) .greedy-nav button { background: var(--blog-green); }
-body:has(#blog-archive) .greedy-nav .visible-links a[href$="/year-archive/"]::before {
-  height: 2px;
-  background: var(--blog-green);
-  transform: scaleX(1);
-}
-body:has(#blog-archive) .greedy-nav button:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 4px; }
 body:has(#blog-archive) .page__footer { display: none; }
 
 #main:has(#blog-archive) { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 26px; animation: none; }
@@ -121,10 +104,6 @@ body:has(#blog-archive) .page__footer { display: none; }
 }
 
 @media (max-width: 620px) {
-  body:has(#blog-archive) .masthead__inner-wrap { padding: 14px 20px; }
-  /* Let the brand wrap before the shared priority menu moves it out of view. */
-  body:has(#blog-archive) .greedy-nav .visible-links li:first-child a { max-width: calc(100vw - 120px); margin-right: 0; font-size: 14px; line-height: 1.35; white-space: normal; }
-  body:has(#blog-archive) .masthead__menu-item--lg { padding-right: 0; }
   #main:has(#blog-archive) { padding: 0 20px; }
   #blog-archive .blog-intro { display: block; padding: 29px 0 25px; }
   #blog-archive .blog-intro-text { font-size: 17px; }

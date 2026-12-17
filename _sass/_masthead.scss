@@ -1,53 +1,151 @@
-/* ==========================================================================
-   MASTHEAD
-   ========================================================================== */
-
+/* Shared site header. The four sections stay visible at every width. */
 .masthead {
   position: relative;
-  border-bottom: 1px solid $border-color;
-  -webkit-animation: intro 0.3s both;
-          animation: intro 0.3s both;
-  -webkit-animation-delay: 0.15s;
-          animation-delay: 0.15s;
   z-index: 20;
+  border-bottom: 1px solid var(--theme-line);
+  background: var(--theme-page);
+  font-family: var(--theme-font-body);
 
-  &__inner-wrap {
-    @include container;
-    @include clearfix;
-    padding: 1em 1em 1em;
-    font-family: $sans-serif-narrow;
+  a {
+    color: var(--theme-ink);
+    text-decoration: none;
+    transition: background-color .15s, color .15s;
+  }
 
-    @include breakpoint($x-large) {
-      max-width: $x-large;
-    }
-
-    nav {
-      z-index: 10;
-    }
-
-    a {
-      text-decoration: none;
-    }
+  a:focus-visible {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 2px;
   }
 }
 
-.masthead__menu {
+.masthead__inner-wrap {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  max-width: 1200px;
+  min-height: clamp(72px, 7vw, 82px);
+  margin: 0 auto;
+  padding: 0 clamp(18px, 3vw, 26px);
+}
 
-  ul {
-    margin: 0;
-    padding: 0;
-    clear: both;
-    list-style-type: none;
+.masthead__brand {
+  position: relative;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(16px, 2.3vw, 19px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.45px;
+
+  @media (hover: hover) {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 4px;
+      background: var(--theme-accent);
+      transform: scaleX(0);
+      transition: transform .2s ease-in-out;
+    }
+
+    &:hover { color: var(--theme-accent); }
+    &:hover::before { transform: scaleX(1); }
   }
 }
 
-.masthead__menu-item {
-  display: block;
-  list-style-type: none;
-  white-space: nowrap;
+.masthead__links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
 
-  &--lg {
-    padding-right: 2em;
-    font-weight: 700;
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-block: 2px solid transparent;
+    border-radius: 10px;
+    background-clip: padding-box;
+    white-space: nowrap;
+    font-size: clamp(14px, 2.12vw, 17px);
+    font-weight: 600;
+    line-height: 1.34;
+    letter-spacing: -.13px;
   }
+
+  svg {
+    width: 1.14em;
+    height: 1.14em;
+    flex: none;
+    fill: none;
+    color: var(--theme-accent);
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  a:hover, a:focus-visible {
+    background-color: var(--theme-soft);
+    color: var(--theme-ink);
+  }
+
+  a[aria-current] {
+    background-color: var(--theme-accent);
+    color: var(--theme-on-accent);
+
+    svg { color: inherit; }
+  }
+}
+
+@media (max-width: 900px) {
+  .masthead__links {
+    gap: 5px;
+
+    a { gap: 3px; padding-inline: 6px; }
+  }
+}
+
+/* Move the navigation below the brand and appearance control on narrow screens. */
+@media (max-width: 720px) {
+  .masthead__inner-wrap {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px;
+    padding-block: 10px 7px;
+  }
+
+  .masthead__links {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    a { font-size: 16px; gap: 5px; }
+  }
+}
+
+@media (max-width: 495px) {
+  .masthead__inner-wrap { padding-inline: 14px; }
+  .masthead__brand { font-size: clamp(14px, 4.95vw, 16px); }
+
+  .masthead__links a {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 50px;
+    padding-inline: 5px;
+    font-size: clamp(12px, 3.4vw, 14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead a, .masthead__brand::before { transition: none; }
 }
